@@ -1,6 +1,6 @@
 const menuCategories = [
   {
-    sarapan_pagi: [
+    sarapanPagi: [
       { name: "Chicken Muffin", price: 30000 },
       { name: "Sausage McMuffin", price: 32500 },
       { name: "Chicken Muffin with Egg", price: 34500 },
@@ -15,7 +15,7 @@ const menuCategories = [
     ],
   },
   {
-    daging_sapi: [
+    dagingSapi: [
       { name: "Big Mac", price: 38000 },
       { name: "Double Mac", price: 68000 },
       { name: "Triple Cheeseburger", price: 45000 },
@@ -53,7 +53,7 @@ const menuCategories = [
     ],
   },
   {
-    makanan_penutup: [
+    makananPenutup: [
       { name: "Choco Banana Pie", price: 17500 },
       { name: "Apple Pie", price: 11500 },
       { name: "Matcha Choco Sundae", price: 15000 },
@@ -66,7 +66,7 @@ const menuCategories = [
     ],
   },
   {
-    happy_meal: [
+    happyMeal: [
       { name: "Happy Meal Beef Burger", price: 39500 },
       { name: "Happy Meal Ayam Krispy McD", price: 39500 },
       { name: "Happy Meal McNuggets 4 Pcs", price: 39500 },
