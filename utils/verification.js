@@ -7,3 +7,5 @@ function verifyUserInput(input, menuLimit) {
   }
   return true
 }
+
+export default verifyUserInput
