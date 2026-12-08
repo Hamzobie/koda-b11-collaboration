@@ -4,6 +4,7 @@ import exit from "./utils/exit.js"
 import history from "./menu/history.js"
 import cart from "./menu/cart.js"
 import main from "./menu/main.js"
+import {menuCategories, cartItems, historyOrder} from "./data/items.js"
 
 const rl = readline.createInterface({
     input: process.stdin,
@@ -27,10 +28,10 @@ do {
 
     switch (selection) {
         case 1:
-            main()
+            main(menuCategories)
             break
         case 2:
-            cart()
+            cart(cartItems)
             break
         case 3:
             history(historyOrder)
