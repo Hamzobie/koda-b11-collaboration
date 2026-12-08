@@ -18,7 +18,7 @@ const userAnswer = (question) =>{
 }
 
 const addToCart = (obj,quantity)=>{
-    const exist = cart.find((item => item.name === obj.name))
+    const exist = cardItem.find((item => item.name === obj.name))
     if(exist){
         exist.quantity += quantity
     }else {
@@ -29,7 +29,7 @@ const addToCart = (obj,quantity)=>{
 
 
 //showMenu is expected as a function and data is an array ex. (menuCategories[index].key)
-export const menuSelection= async(showMenu,data)=>{
+const menuSelection= async(showMenu,data)=>{
     let show = true
     let open = true
     let str = 0
@@ -75,5 +75,7 @@ export const menuSelection= async(showMenu,data)=>{
             console.clear()
             
     }
-    return cart;
+    return cardItem;
 }
+
+export {menuSelection}
