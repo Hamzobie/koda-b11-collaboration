@@ -28,7 +28,7 @@ const addToCart = (obj,quantity)=>{
 }
 
 
-//showMenu is expected as a function and data is an array ex. (menuCategories[index].key)
+//showMenu is expected as a function and data is an array Ex. (menuCategories[index].key)
 const menuSelection= async(showMenu,data)=>{
     let show = true
     let open = true
@@ -43,7 +43,7 @@ const menuSelection= async(showMenu,data)=>{
             if(answer == "keluar"){
                 open = false
             }else if(answer=== "next" || answer === ">"){
-                if(stp<data.item.length){
+                if(stp<data.length){
                     console.clear()
                     str += 10
                     stp += 10
@@ -75,7 +75,7 @@ const menuSelection= async(showMenu,data)=>{
             console.clear()
             
     }
-    return cardItem;
+    return cardItems;
 }
 
 export {menuSelection}
