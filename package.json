@@ -1,0 +1,22 @@
+{
+  "name": "koda-b11-collaboration",
+  "version": "0.0.1",
+  "description": "CLI App to make order from MC Donald",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/buckyhelmsmash/koda-b11-collaboration.git"
+  },
+  "keywords": [
+    "KodaAcademy"
+  ],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/buckyhelmsmash/koda-b11-collaboration/issues"
+  },
+  "homepage": "https://github.com/buckyhelmsmash/koda-b11-collaboration#readme"
+}
