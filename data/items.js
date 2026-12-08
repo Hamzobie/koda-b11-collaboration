@@ -1,7 +1,6 @@
 const menuCategories = [
   {
-    category: "breakfast",
-    items: [
+    sarapanPagi: [
       { name: "Chicken Muffin", price: 30000 },
       { name: "Sausage McMuffin", price: 32500 },
       { name: "Chicken Muffin with Egg", price: 34500 },
@@ -16,8 +15,7 @@ const menuCategories = [
     ],
   },
   {
-    category: "beef",
-    items: [
+    dagingSapi: [
       { name: "Big Mac", price: 38000 },
       { name: "Double Mac", price: 68000 },
       { name: "Triple Cheeseburger", price: 45000 },
@@ -30,8 +28,7 @@ const menuCategories = [
     ],
   },
   {
-    category: "chicken",
-    items: [
+    ayam: [
       { name: "Ayam Krispy McD", price: 19500 },
       { name: "Ayam Spicy McD", price: 37000 },
       { name: "PaMer 5", price: 83000 },
@@ -41,10 +38,11 @@ const menuCategories = [
       { name: "Spicy Chicken Bites", price: 11500 },
     ],
   },
-  { category: "fish", items: [{ name: "Fish Fillet Burger", price: 29000 }] },
   {
-    category: "beverage",
-    items: [
+    ikan: [{ name: "Fish Fillet Burger", price: 29000 }],
+  },
+  {
+    minuman: [
       { name: "Fruit Tea Lemon", price: 13000 },
       { name: "Coca-Cola", price: 13000 },
       { name: "Sprite", price: 13000 },
@@ -55,8 +53,7 @@ const menuCategories = [
     ],
   },
   {
-    category: "dessert",
-    items: [
+    makananPenutup: [
       { name: "Choco Banana Pie", price: 17500 },
       { name: "Apple Pie", price: 11500 },
       { name: "Matcha Choco Sundae", price: 15000 },
@@ -69,20 +66,18 @@ const menuCategories = [
     ],
   },
   {
-    category: "happyMeal",
-    items: [
+    happyMeal: [
       { name: "Happy Meal Beef Burger", price: 39500 },
       { name: "Happy Meal Ayam Krispy McD", price: 39500 },
       { name: "Happy Meal McNuggets 4 Pcs", price: 39500 },
     ],
   },
   {
-    category: "snack",
-    items: [{ name: "Sweet Corn", price: 11500 }],
+    camilan: [{ name: "Sweet Corn", price: 11500 }],
   },
 ];
 
-let cartItems = [];
+let cardItems = [];
 let historyOrder = [];
 
-export { menuCategories, cartItems, historyOrder };
+export { menuCategories, cardItems, historyOrder };
