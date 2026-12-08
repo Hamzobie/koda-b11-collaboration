@@ -1,4 +1,5 @@
 import {createInterface} from "node:readline";
+import { menuCategories } from "../data/items";
 const rl = createInterface({
     input : process.stdin,
     output : process.stdout
@@ -25,6 +26,8 @@ const addToCart = (obj,quantity)=>{
     
 }
 
+
+//showMenu is expected as a function and data is an array ex. (menuCategories[index].key)
 export const menuSelection= async(showMenu,data)=>{
     let show = true
     let open = true
@@ -32,8 +35,8 @@ export const menuSelection= async(showMenu,data)=>{
     let stp = 10
     
     while(show){
-        showMenu
-        console.log(`[Info: Menampilkan ${str + 1}-${Math.min(stp, data.item.length)} dari ${data.item.length} item]`);
+        showMenu(data)
+        console.log(`[Info: Menampilkan ${str + 1}-${Math.min(stp, data.length)} dari ${data.length} item]`);
             let answer = (await userAnswer("Pilih menu pilihan anda : ")).trim().toLowerCase()
     
             if(answer == "keluar"){
@@ -51,7 +54,7 @@ export const menuSelection= async(showMenu,data)=>{
                     stp-=10
                 }
             }else{
-                const itemSelect = data.item[Number(answer)-1]
+                const itemSelect = data[Number(answer)-1]
                 if(itemSelect){
                     const quan = parseInt(await userAnswer("Masukan jumlah item : "))
                     if(quan>0){
