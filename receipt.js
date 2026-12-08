@@ -28,7 +28,7 @@ function mcdReceipt(
 }
 
 function showReceipt(trx) {
-  console.log("\n           McDonald's Cibubur / Gunung Putri");
+  console.log("\n           McDonald's Cibubur");
   console.log("=======================================================");
   console.log(`No. Pesanan : #${trx.orderNo} (${trx.type.toUpperCase()})`);
   console.log(`Kode Struk  : ${trx.code}`);
