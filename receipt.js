@@ -50,5 +50,5 @@ function showReceipt(trx) {
   console.log(`TOTAL BAYAR     : ${formatRupiah(trx.total)}`);
   console.log(`Tunai           : ${formatRupiah(trx.pay)}`);
   console.log(`Kembalian       : ${formatRupiah(trx.change)}`);
-  console.log("\n     Terima kasih telah berkunjung ke McDonald's!\n");
+  console.log("\n     Terima kasih telah berkunjung ke McDonald's\n");
 }
