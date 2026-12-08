@@ -22,6 +22,7 @@ function cart(){
           dashboard()
         } else{
           console.log("Pilihan tidak ada. Masukkan pilihan yg sesuai!")
+          cart()
           return
         }
       })
