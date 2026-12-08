@@ -1,5 +1,6 @@
 {
   "name": "koda-b11-collaboration",
+  "type": "module",
   "version": "0.0.1",
   "description": "CLI App to make order from MC Donald",
   "main": "index.js",
