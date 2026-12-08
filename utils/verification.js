@@ -4,7 +4,7 @@ function verifyUserInput(input, menuLimit) {
     return false
   } else if (typeof inputCode !== "number" || inputCode.isNaN()) {
     return false
-  } else if(inputCode <= 0 || inputCode >= menuLimit) {
+  } else if(inputCode <= 0 || inputCode > menuLimit) {
     return false
   } else {
     return true
