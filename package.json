@@ -9,7 +9,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/buckyhelmsmash/koda-b11-collaboration.git"
+    "url": "git+https://github.com/fulsep/koda-b11-collaboration.git"
   },
   "keywords": [
     "KodaAcademy"
@@ -19,5 +19,5 @@
   "bugs": {
     "url": "https://github.com/buckyhelmsmash/koda-b11-collaboration/issues"
   },
-  "homepage": "https://github.com/buckyhelmsmash/koda-b11-collaboration#readme"
+  "homepage": "https://github.com/fulsep/koda-b11-collaboration#readme"
 }
