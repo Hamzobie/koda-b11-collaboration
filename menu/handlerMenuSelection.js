@@ -4,6 +4,8 @@ const rl = createInterface({
     output : process.stdout
 })
 
+let cart = []
+
 const userAnswer = (question) =>{
     return new Promise(resolve => {
         rl.question(question,(answer) => {
@@ -13,9 +15,22 @@ const userAnswer = (question) =>{
 
 }
 
+const addToCart = (obj,quantity)=>{
+    const exist = cart.find((item => item.name === obj.name))
+    if(exist){
+        exist.quantity += quantity
+    }else {
+        cart.push({...obj,quantity})
+    }
+    
+}
+
 export const menuSelection= async(showMenu,data)=>{
     let show = true
-
+    let open = true
+    let str = 0
+    let stp = 10
+    
     while(show){
         showMenu
         console.log(`[Info: Menampilkan ${str + 1}-${Math.min(stp, data.item.length)} dari ${data.item.length} item]`);
@@ -54,5 +69,7 @@ export const menuSelection= async(showMenu,data)=>{
                 }
             }
             console.clear()
+            
     }
+    return cart;
 }
