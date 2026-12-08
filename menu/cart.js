@@ -1,33 +1,28 @@
-import {rl} from "../index.js"
-
-const myCart =[]
-
-function cart(){
-    console.log("============ CART ============")
+export default async function cart(myCart, input, rl){
+    console.log("=========== CART ==========")
     const cartNew = myCart
     if(cartNew.length === 0){
-        console.log("")
-        console.log("==== Cart is empty ====")
+        console.log("  ==== CART IS EMPTY === ")
         console.log(" ")
-        console.log("1. Keluar")
-        console.log("=======================")
-        console.log("2. Dashboard")
-        console.log("=======================")
-        rl.question("Pilih Menu: ", (answerDash)=>{
-        const ch = Number(answerDash)
-        if(ch == "1"){
-          console.log("Terima Kasih")
-          rl.close()
-        } else if(ch == "2"){
-          dashboard()
-        } else{
-          console.log("Pilihan tidak ada. Masukkan pilihan yg sesuai!")
-          cart()
-          return
-        }
-      })
-    return
-  }
+        console.log("  ====================== ")
+        console.log(" |         MENU         │")
+        console.log(" |======================|")
+        console.log(" │  1. Keluar           │")
+        console.log(" │  2. Dashboard        │")
+        console.log("  ====================== ")
+        let selection = Number(await input("Choose option: "))
+        if(selection == 1){
+              console.log("Terima Kasih")
+              rl.close()
+            } else if(selection == 2){
+                return
+            } else{
+              console.log("Pilihan tidak ada. Masukkan pilihan yg sesuai!")
+                await cart(myCart, input, rl)
+              return
+            }
+        return
+    }
     cartNew.forEach(({menu, jumlah, subtotal}) => {
         console.log("Nama :" + menu.name)
         console.log(" ")
@@ -39,4 +34,3 @@ function cart(){
         console.log("----------------------")
     })
 }
-cart()
