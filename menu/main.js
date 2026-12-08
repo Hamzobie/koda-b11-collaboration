@@ -1,5 +1,5 @@
 import {createInterface} from "node:readline";
-import cardItem from "../data/items.js";
+import {cardItems} from "../data/items.js";
 
 const rl = createInterface({
     input : process.stdin,
@@ -18,11 +18,11 @@ const userAnswer = (question) =>{
 }
 
 const addToCart = (obj,quantity)=>{
-    const exist = cardItem.find((item => item.name === obj.name))
+    const exist = cardItems.find((item => item.name === obj.name))
     if(exist){
         exist.quantity += quantity
     }else {
-        cardItem.push({...obj,quantity})
+        cardItems.push({...obj,quantity})
     }
     
 }
