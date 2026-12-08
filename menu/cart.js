@@ -12,12 +12,12 @@ export default async function cart(myCart, input, rl){
         console.log("  ====================== ")
         let selection = Number(await input("Choose option: "))
         if(selection == 1){
-              console.log("Terima Kasih")
+              console.log("Thank You")
               rl.close()
             } else if(selection == 2){
                 return
             } else{
-              console.log("Pilihan tidak ada. Masukkan pilihan yg sesuai!")
+              console.log("No option. Enter a valid choice!")
                 await cart(myCart, input, rl)
               return
             }
