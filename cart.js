@@ -25,7 +25,7 @@ async function cart(){
         console.log("2. Dashboard")
         console.log("=======================")
     }
-    const answer  = await input()
+    const answer  = await input("Pilihan kamu: ")
     const ch = Number(answer)
         if(ch == "1"){
             console.log("Terima Kasih")
@@ -55,7 +55,7 @@ async function cart(){
     console.log("=======================")
     console.log("4. Checkout")
     console.log("=======================")
-    const answer1 = await input()
+    const answer1 = await input("Pilihan kamu:")
     const ch1 = Number(answer1)
     if(ch1 == "1"){
         console.log("Terima Kasih")
