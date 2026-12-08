@@ -76,3 +76,8 @@ const menuCategories = [
     camilan: [{ name: "Sweet Corn", price: 11500 }],
   },
 ];
+
+let cardItems = [];
+let historyOrder = [];
+
+export { menuCategories, cardItems, historyOrder };
