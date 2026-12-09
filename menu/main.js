@@ -1,5 +1,8 @@
 import {createInterface} from "node:readline";
 
+
+const cart=[]
+
 const rl = createInterface({
     input : process.stdin,
     output : process.stdout
@@ -17,11 +20,11 @@ const userAnswer = (question) =>{
 }
 
 const addToCart = (obj,quantity)=>{
-    const exist = cartItem.find((item => item.name === obj.name))
+    const exist = cart.find((item => item.name === obj.name))
     if(exist){
         exist.quantity += quantity
     }else {
-        cartItem.push({...obj,quantity})
+        cart.push({...obj,quantity})
     }
     
 }
@@ -80,7 +83,7 @@ const menuSelection= async(data)=>{
         }
         console.clear()
     }
-    return cartItem;
+    return cart;
 }
 
 export {menuSelection,userAnswer}

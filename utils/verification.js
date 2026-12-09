@@ -1,19 +1,19 @@
 
 
 const verifyUserInput = {
-  menu : async (input)=>{
+  menu :(input, category, cart, history)=>{
     switch (input) {
       case "1":
         console.clear()
-        
+        category
         break;
       case "2":
         console.clear()
-
+        cart
         break;
       case "3":
         console.clear()
-
+        history
         break;
       case "4":
         console.clear()
