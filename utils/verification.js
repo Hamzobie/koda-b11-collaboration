@@ -1,60 +1,29 @@
 const verifyUserInput = {
-  menuOption: (input, min, max) => {
-    const trimmed = String(input).trim();
-    if (trimmed === "") return false;
-    const num = Number(trimmed);
-    if (Number.isNaN(num) || !Number.isInteger(num) || num < min || num > max) {
-      return false;
-    }
-    return num;
-  },
-
   menuItem: (input, menuLimit) => {
-    const trimmed = String(input).trim();
-    if (trimmed === "") return false;
-    const inputCode = Number(trimmed);
-    if (
-      Number.isNaN(inputCode) ||
-      !Number.isInteger(inputCode) ||
-      inputCode <= 0 ||
-      inputCode > menuLimit
-    ) {
+    const strInput = String(input ?? "").trim();
+    const inputCode = Number(strInput);
+    if (strInput === "" || Number.isNaN(inputCode)) {
       return false;
-    }
-    return inputCode - 1;
-  },
-
-  quantity: (input) => {
-    const trimmed = String(input).trim();
-    if (trimmed === "") return false;
-    const inputCode = Number(trimmed);
-    if (
-      Number.isNaN(inputCode) ||
-      !Number.isInteger(inputCode) ||
-      inputCode <= 0
-    ) {
+    } else if (strInput === "" || Number.isNaN(inputCode)) {
       return false;
-    }
-    return inputCode;
-  },
-
-  yesNo: (input) => {
-    const trimmed = String(input).trim().toLowerCase();
-    return trimmed === "y" || trimmed === "n";
-  },
-
-  nonEmptyText: (input) => {
-    return String(input).trim().length > 0;
-  },
-
-  payment: (input, grandTotal) => {
-    const trimmed = String(input).trim();
-    if (trimmed === "") return false;
-    const amount = Number(trimmed);
-    if (Number.isNaN(amount) || amount < grandTotal) {
+    } else if (inputCode <= 0 || inputCode > menuLimit) {
       return false;
+    } else {
+      return inputCode;
     }
-    return amount;
+  },
+  quantiy: (input) => {
+    const strInput = String(input ?? "").trim();
+    const inputCode = Number(strInput);
+    if (strInput === "" || Number.isNaN(inputCode)) {
+      return false;
+    } else if (typeof inputCode !== "number" || Number.isNaN(inputCode)) {
+      return false;
+    } else if (inputCode <= 0) {
+      return false;
+    } else {
+      return true;
+    }
   },
 };
 

@@ -1,6 +1,7 @@
 import readline from "node:readline/promises";
 import verifyUserInput from "./utils/verification.js";
 import displayHistory from "./menu/history.js";
+import exitMenu from "./utils/exit.js";
 import cart from "./menu/cart.js";
 import { menuCategories, cartItems, historyOrder } from "./data/items.js";
 import { menuSelection } from "./menu/main.js";
@@ -29,17 +30,17 @@ let start = true;
 
 do {
   console.log("");
-  console.log("  ====================== ");
-  console.log(" |         McD          │");
-  console.log(" |======================|");
+  console.log(" ┌──────────────────────┐");
+  console.log(" │         McD          │");
+  console.log(" ├──────────────────────┤");
   console.log(" │  1. Menu List        │");
   console.log(" │  2. Shopping Cart    │");
   console.log(" │  3. Order History    │");
   console.log(" │  4. Exit             │");
-  console.log("  ====================== ");
+  console.log(" └──────────────────────┘");
 
   const answer = await prompt("Choose option: ");
-  const selection = verifyUserInput.menuOption(answer, 1, 4);
+  const selection = verifyUserInput.menuItem(answer, 1, 4);
 
   switch (selection) {
     case 1:
