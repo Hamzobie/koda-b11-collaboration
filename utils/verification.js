@@ -1,10 +1,9 @@
 const verifyUserInput = {
   menuItem: (input, menuLimit) => {
-    const strInput = String(input ?? "").trim();
-    const inputCode = Number(strInput);
-    if (strInput === "" || Number.isNaN(inputCode)) {
+    const inputCode = Number(input);
+    if (inputCode === "") {
       return false;
-    } else if (strInput === "" || Number.isNaN(inputCode)) {
+    } else if (inputCode === "") {
       return false;
     } else if (inputCode <= 0 || inputCode > menuLimit) {
       return false;
@@ -13,11 +12,10 @@ const verifyUserInput = {
     }
   },
   quantiy: (input) => {
-    const strInput = String(input ?? "").trim();
-    const inputCode = Number(strInput);
-    if (strInput === "" || Number.isNaN(inputCode)) {
+    const inputCode = Number(input);
+    if (input=== "") {
       return false;
-    } else if (typeof inputCode !== "number" || Number.isNaN(inputCode)) {
+    } else if (typeof inputCode !== "number") {
       return false;
     } else if (inputCode <= 0) {
       return false;
@@ -25,6 +23,15 @@ const verifyUserInput = {
       return true;
     }
   },
+
+  out : (input)=>{
+    if(input.trim().toLowerCase() === "keluar"){
+      return false;
+    }else{
+      return true;
+    }
+  }
+  
 };
 
 export default verifyUserInput;
