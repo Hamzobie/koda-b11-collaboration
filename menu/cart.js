@@ -1,8 +1,8 @@
-import { addHistory } from "./history.js";
-import { menuSelection } from "./main.js";
+import  {addHistory}  from "./history.js";
+import  {menuSelection}  from "./main.js";
 import verifyUserInput from "../utils/verification.js";
 
-export default async function cart(prompt) {
+export default async function cart(cartItems, prompt) {
   console.log("\n─────────── CART ───────────");
 
   if (cartItems.length === 0) {
