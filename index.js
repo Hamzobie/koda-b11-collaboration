@@ -3,8 +3,14 @@ import verifyUserInput from "./utils/verification.js";
 import exit from "./utils/exit.js";
 import history from "./menu/history.js";
 import cart from "./menu/cart.js";
+<<<<<<< HEAD
 import { menuCategories, cartItems, historyOrder } from "./data/items.js";
 import { menuSelection } from "./menu/main.js";
+=======
+import { menuCategories, cartItems } from "./data/items.js";
+import exitMenu from "./utils/exit.js";
+import { orderMenu } from "./menu/main.js";
+>>>>>>> origin/main
 
 export const rl = readline.createInterface({
   input: process.stdin,
@@ -37,6 +43,7 @@ do {
   let selection = await prompt("Choose option: ");
 
   switch (selection) {
+<<<<<<< HEAD
     case 1: {
       console.log("\n=== KATEGORI MENU ===");
       menuCategories.forEach((catObj, index) => {
@@ -54,6 +61,10 @@ do {
       } else {
         console.log("Kategori tidak tersedia!");
       }
+=======
+    case 1:
+      await orderMenu(prompt);
+>>>>>>> origin/main
       break;
     }
     case 2: {
@@ -65,7 +76,7 @@ do {
       break;
     }
     case 3:
-      history(historyOrder);
+      history();
       break;
     case 4:
       exit(rl);
