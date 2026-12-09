@@ -1,6 +1,4 @@
 import {createInterface} from "node:readline";
-import cardItem from "../data/items.js";
-import verifyUserInput from "../utils/verification.js";
 
 const rl = createInterface({
     input : process.stdin,
@@ -19,18 +17,18 @@ const userAnswer = (question) =>{
 }
 
 const addToCart = (obj,quantity)=>{
-    const exist = cardItem.find((item => item.name === obj.name))
+    const exist = cartItem.find((item => item.name === obj.name))
     if(exist){
         exist.quantity += quantity
     }else {
-        cardItem.push({...obj,quantity})
+        cartItem.push({...obj,quantity})
     }
     
 }
 
 
 
-//showMenu is expected as a function and data is an array ex. (menuCategories[index].key)
+//data is an array 
 const menuSelection= async(data)=>{
     let show = true
     // let str = 0
@@ -44,6 +42,7 @@ const menuSelection= async(data)=>{
             console.log(index+1+". "+item.name+"  :  "+item.price)
         })
         // console.log(`[Info: Menampilkan ${str + 1}-${Math.min(stp, data.length)} dari ${data.length} item]`);
+        console.log("==============================\n")
         console.log("\nKetik 'Keluar' apabila ingin keluar dari menu ini\n")
         let answer = (await userAnswer("Pilih menu pilihan anda : ")).trim().toLowerCase()
         
@@ -81,7 +80,7 @@ const menuSelection= async(data)=>{
         }
         console.clear()
     }
-    return cardItem;
+    return cartItem;
 }
 
 export {menuSelection,userAnswer}
