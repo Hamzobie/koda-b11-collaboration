@@ -1,5 +1,9 @@
+<<<<<<< HEAD
 import { createInterface } from "node:readline";
 import { cartItems } from "../data/items.js";
+=======
+import {createInterface} from "node:readline";
+>>>>>>> main
 
 const rl = createInterface({
   input: process.stdin,
