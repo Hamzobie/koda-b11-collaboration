@@ -1,3 +1,5 @@
+import { rl } from "../index.js";
+
 const exitMenu = (rl) => {
   console.clear();
   console.log("\nThanks For Coming!\n");
