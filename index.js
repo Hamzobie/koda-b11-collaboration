@@ -46,3 +46,5 @@ export const displayMenu = async () => {
     }
   } while (start);
 };
+
+displayMenu();
