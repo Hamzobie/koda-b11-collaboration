@@ -5,7 +5,7 @@ import history from "./menu/history.js";
 import cart from "./menu/cart.js";
 import { menuCategories, cartItems, historyOrder } from "./data/items.js";
 import exitMenu from "./utils/exit.js";
-import { menuSelection } from "./menu/main.js";
+import { orderMenu } from "./menu/main.js";
 
 export const rl = readline.createInterface({
   input: process.stdin,
@@ -20,28 +20,27 @@ async function prompt(question) {
 let start = true;
 
 do {
-
-  console.log("")
-  console.log("  ====================== ")
-  console.log(" |         McD          │")
-  console.log(" |======================|")
-  console.log(" │  1. Menu List        │")
-  console.log(" │  2. Shopping Cart    │")
-  console.log(" │  3. Order History    │")
-  console.log(" │  4. Exit             │")
-  console.log("  ====================== ")
+  console.log("");
+  console.log("  ====================== ");
+  console.log(" |         McD          │");
+  console.log(" |======================|");
+  console.log(" │  1. Menu List        │");
+  console.log(" │  2. Shopping Cart    │");
+  console.log(" │  3. Order History    │");
+  console.log(" │  4. Exit             │");
+  console.log("  ====================== ");
 
   let selection = await prompt("Choose option: ");
 
   switch (selection) {
     case 1:
-      menuSelection(menuCategories);
+      await orderMenu(prompt);
       break;
     case 2:
       await cart(cartItems, prompt);
       break;
     case 3:
-      history(historyOrder);
+      history();
       break;
     case 4:
       exitMenu();
