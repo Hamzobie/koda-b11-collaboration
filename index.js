@@ -1,10 +1,10 @@
 import readline from "node:readline/promises";
 import verifyUserInput from "./utils/verification.js";
-import exit from "./utils/exit.js";
-import history from "./menu/history.js";
+import displayHistory from "./menu/history.js";
 import cart from "./menu/cart.js";
-import { menuCategories, cartItems, historyOrder } from "./data/items.js";
-import { menuSelection } from "./menu/main.js";
+import { menuCategories, cartItems } from "./data/items.js";
+import exitMenu from "./utils/exit.js";
+import { orderMenu } from "./menu/main.js";
 
 export const rl = readline.createInterface({
   input: process.stdin,
@@ -12,11 +12,6 @@ export const rl = readline.createInterface({
 });
 
 async function prompt(question) {
-  const res = await rl.question(question);
-  return parseInt(res.trim());
-}
-
-async function ask(question) {
   const res = await rl.question(question);
   return res.trim();
 }
@@ -34,42 +29,22 @@ do {
   console.log(" │  4. Exit             │");
   console.log("  ====================== ");
 
-  let selection = await prompt("Choose option: ");
+  const answer = await prompt("Choose option: ");
+  const selection = verifyUserInput.menuOption(answer, 1, 4);
 
   switch (selection) {
-    case 1: {
-      console.log("\n=== KATEGORI MENU ===");
-      menuCategories.forEach((catObj, index) => {
-        const catName = Object.keys(catObj)[0];
-        console.log(`${index + 1}. ${catName}`);
-      });
-
-      const catChoice = await prompt("Pilih kategori (nomor): ");
-      const selectedCatObj = menuCategories[catChoice - 1];
-
-      if (selectedCatObj) {
-        const categoryName = Object.keys(selectedCatObj)[0];
-        const selectedItems = Object.values(selectedCatObj)[0];
-        await menuSelection(selectedItems, ask, categoryName);
-      } else {
-        console.log("Kategori tidak tersedia!");
-      }
+    case 1:
+      await orderMenu(prompt);
       break;
-    }
-    case 2: {
-      const result = await cart(prompt);
-      if (result === "exit") {
-        start = false;
-        exit(rl);
-      }
+    case 2:
+      await cart(prompt);
       break;
-    }
     case 3:
-      history();
+      displayHistory();
       break;
     case 4:
-      exit(rl);
       start = false;
+      exitMenu();
       break;
     default:
       console.log("Option is not available!");
