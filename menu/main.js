@@ -19,7 +19,6 @@ const addToCart = (obj, quantity) => {
   }
 };
 
-<<<<<<< HEAD
 const showMenu = (items, startIdx = 0, stopIdx = items.length, categoryName = "MENU") => {
   const visibleItems = items.slice(startIdx, stopIdx);
   console.log(`\n=============== ${categoryName} ===============\n`);
@@ -37,35 +36,15 @@ const menuSelection = async (data, userAnswer, categoryName = "MENU") => {
     return cartItems;
   }
 
-=======
-const showMenu = (data) => {
-  const category = Object.keys(data);
-  const items = Object.values(data)[0];
-  console.log("=============== " + separateCamelCase(category.toString()) + " ===============\n");
-  items.forEach((item, index) => {
-    console.log(index + 1 + ". " + item.name + " : " + item.price);
-  });
-  console.log("\n=============================================");
-  console.log("Ketik 'keluar' untuk kembali ke main menu\n");
-};
-
-export const menuSelection = async (data, userAnswer) => {
->>>>>>> origin/main
   let show = true;
   let str = 0;
   let stp = 10;
 
   while (show) {
-<<<<<<< HEAD
     showMenu(data, str, stp, categoryName);
     console.log(
       `[Info: Menampilkan ${str + 1}-${Math.min(stp, data.length)} dari ${data.length} item]`
     );
-=======
-    showMenu(data);
-
-    let answer = await userAnswer("Pilih menu pilihan anda : ");
->>>>>>> origin/main
 
     const rawAnswer = await userAnswer("Pilih menu pilihan anda : ");
     const answer = String(rawAnswer).trim().toLowerCase();
@@ -83,13 +62,9 @@ export const menuSelection = async (data, userAnswer) => {
         stp -= 10;
       }
     } else {
-<<<<<<< HEAD
       const idx = verifyUserInput.menuItem(answer, data.length);
       const itemSelect = typeof idx === "number" ? data[idx] : undefined;
 
-=======
-      const itemSelect = data[verifyUserInput.menuItem(answer, data.length)];
->>>>>>> origin/main
       if (itemSelect) {
         const quan = Number(await userAnswer("Masukan jumlah item : "));
         if (verifyUserInput.quantity(quan)) {
@@ -167,3 +142,5 @@ export async function orderMenu(userAnswer) {
   }
 }
 >>>>>>> origin/main
+
+export {menuSelection}
