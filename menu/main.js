@@ -1,5 +1,5 @@
 import {createInterface} from "node:readline";
-
+import verifyUserInput from "../utils/verification";
 
 const cart=[]
 
@@ -29,40 +29,31 @@ const addToCart = (obj,quantity)=>{
     
 }
 
+const showItem = (data)=>{
+    const category = Object.keys(data)
+    const items = Object.values(data)
+
+    console.log('======== '+category+" ========\n")
+        items.forEach((item,index) =>{
+            console.log(index+1+". "+item.name+"  :  "+item.price)
+        })
+        console.log("==============================\n")
+        console.log("\nKetik 'Keluar' apabila ingin keluar dari menu ini\n")
+}
+
 
 
 //data is an array 
 const menuSelection= async(data)=>{
     let show = true
-    // let str = 0
-    // let stp = 10
-    
-    const category = Object.keys(data)
+
     const items = Object.values(data)
     while(show){
-        console.log('====== '+category+" ======\n")
-        items.forEach((item,index) =>{
-            console.log(index+1+". "+item.name+"  :  "+item.price)
-        })
-        // console.log(`[Info: Menampilkan ${str + 1}-${Math.min(stp, data.length)} dari ${data.length} item]`);
-        console.log("==============================\n")
-        console.log("\nKetik 'Keluar' apabila ingin keluar dari menu ini\n")
+        showItem(data)
         let answer = (await userAnswer("Pilih menu pilihan anda : ")).trim().toLowerCase()
         
-        if(answer == "keluar"){
+        if(answer === "keluar"){
             open = false
-        // }else if(answer=== "next" || answer === ">"){
-        //     if(stp<value.length){
-        //         console.clear()
-        //         str += 10
-        //         stp += 10
-        //     }
-        // }else if(answer === "prev" || answer === "<"){
-        //     if(str>=10){
-        //         console.clear()
-        //         str-=10
-        //         stp-=10
-        //     }
         }else{
             const itemSelect = items[verifyUserInput.menuItem(answer,items.length)]
             if(itemSelect){
