@@ -3,7 +3,7 @@ import verifyUserInput from "./utils/verification.js";
 import exit from "./utils/exit.js";
 import history from "./menu/history.js";
 import cart from "./menu/cart.js";
-import {menuSelection} from "./menu/main.js";
+import { menuSelection } from "./menu/main.js";
 import { menuCategories, cartItems, historyOrder } from "./data/items.js";
 
 const rl = readline.createInterface({
@@ -18,11 +18,15 @@ function prompt(question) {
 let start = true;
 
 do {
-  console.log("\n=== McD ===");
-  console.log("1. Menu List");
-  console.log("2. Shopping Cart");
-  console.log("3. Order History");
-  console.log("4. Exit");
+  console.log("")
+  console.log("  ====================== ")
+  console.log(" |         McD          │")
+  console.log(" |======================|")
+  console.log(" │  1. Menu List        │")
+  console.log(" │  2. Shopping Cart    │")
+  console.log(" │  3. Order History    │")
+  console.log(" │  4. Exit             │")
+  console.log("  ====================== ")
 
   let selection = Number(await prompt("Choose option: "));
 
@@ -31,7 +35,11 @@ do {
       menuSelection(menuCategories);
       break;
     case 2:
-      cart(cartItems, prompt, rl);
+      const result = await cart(cartItems, prompt, rl);
+      if (result === "exit") {
+        start = false;
+        exit(rl)
+      }
       break;
     case 3:
       history(historyOrder);
