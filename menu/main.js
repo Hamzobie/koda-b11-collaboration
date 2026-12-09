@@ -13,7 +13,7 @@ const addToCart = (obj, quantity) => {
 const showMenu = (data) => {
   const category = Object.keys(data);
   const items = Object.values(data)[0];
-  console.log("=============== " + category + " ===============\n");
+  console.log("─────────────── " + category + " ───────────────\n");
   items.forEach((item, index) => {
     console.log(index + 1 + ". " + item.name + " : " + item.price);
   });
@@ -59,9 +59,9 @@ export const menuSelection = async (data, userAnswer) => {
 };
 
 export async function orderMenu(userAnswer) {
-  console.log("  ====================== ");
-  console.log(" |         MENU         │");
-  console.log(" |======================|");
+  console.log(" ┌──────────────────────┐");
+  console.log(" │         MENU         │");
+  console.log(" ├──────────────────────┤");
   console.log(" │   1. Sarapan Pagi    │");
   console.log(" │   2. Daging Sapi     │");
   console.log(" │   3. Ayam            │");
@@ -71,7 +71,7 @@ export async function orderMenu(userAnswer) {
   console.log(" │   7. Happy Meal      │");
   console.log(" │   8. Camilan         │");
   console.log(" │   0. Keluar          │");
-  console.log("  ====================== ");
+  console.log(" └──────────────────────┘ ");
   console.log();
 
   const question1 = await userAnswer("Pilih kategori: ");
