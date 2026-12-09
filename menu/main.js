@@ -112,7 +112,7 @@ export async function orderMenu() {
     case "8":
       menuSelection(menuCategories[7]);
     case "0":
-      console.log("Inputan anda salah!");
+      break;
   }
 }
 
