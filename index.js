@@ -64,7 +64,7 @@ do {
       } while (loopCat == true)
       break;
     case 2:
-      await cart(prompt);
+      await cart(cartItems, prompt);
       break;
     case 3:
       displayHistory();
