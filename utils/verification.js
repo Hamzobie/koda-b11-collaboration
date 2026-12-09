@@ -1,5 +1,3 @@
-
-
 const verifyUserInput = {
   menuItem : (input, menuLimit)=>{
     const inputCode = Number(input)
@@ -24,8 +22,7 @@ const verifyUserInput = {
     } else {
       return input
     }
-  }
+  },
+};
 
-}
-
-export default verifyUserInput
+export default verifyUserInput;

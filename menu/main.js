@@ -1,6 +1,11 @@
 import verifyUserInput from "../utils/verification.js";
 import { cartItems, menuCategories } from "../data/items.js";
 
+function separateCamelCase(str) {
+    let upperChar = str.slice(0,1).toUpperCase() + str.slice(1)
+    return upperChar.replace(/([a-z])([A-Z])/, "$1 $2");
+}
+
 const addToCart = (obj, quantity) => {
   const exist = cartItems.find((item) => item.name === obj.name);
   if (exist) {
@@ -22,8 +27,7 @@ const showMenu = (data) => {
   console.log("pilih '0' untuk keluar menu\n");
 };
 
-//showMenu is expected as a function and data is an array ex. (menuCategories[index].key)
-const menuSelection = async (data, userAnswer) => {
+export const menuSelection = async (data, userAnswer) => {
   let show = true;
   let [item]=Object.values(data)
 

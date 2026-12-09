@@ -53,7 +53,7 @@ This app is written using NodeJS.
 
    Merupakan file untuk keluar dari flow readline. Panggil fungsi ini hanya jika pengguna memutuskan keluar melalui menu.
 
-8. /utils/orderMenu.js
+8. /utils/orderMenu.js (Dapat disesuaikan)
 
    Merupakan file untuk melakukan pemesanan makanan. Menerima data kategori makanan yang dipilih dari file `menu/main.js` lalu melakukan update data `cartItems` di `data/items.js`
 
@@ -73,7 +73,7 @@ toCart@{ shape: diam, label: selected == 2 }
 toHistory@{ shape: diam, label: selected == 3 }
 toExit@{ shape: diam, label: selected == 4 }
 main@{ label: function at **menu/main.js** }
-order@{ label: function at **menu/order.js** }
+order@{ label: function to order }
 cart@{ label: function at **menu/cart.js** }
 history@{ label: function at **menu/history.js** }
 exit@{ label: function at **utils/exit.js** }
@@ -87,7 +87,7 @@ toCart     -- false --> toHistory
 toHistory  -- true  --> history
 toHistory  -- false --> toExit
 toExit     -- true  --> exit ---> stop
-toExit     -- false --> toMainMenu
+toExit     -- false --> displayMenu
 
 inputCategory@{ shape: lean-r, label: menuCategory }
 verification1@{ label: function at **utils/verification.js**}
@@ -110,6 +110,6 @@ inputAmount ---> isRealAmount
 isRealAmount -- true  --> cart
 isRealAmount -- false  --> inputAmount
 
-cart ---> inputCheckout ---> history
+cart ---> inputCheckout ---> history ---> displayMenu
 
 ```
