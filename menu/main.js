@@ -11,11 +11,11 @@ const addToCart = (obj, quantity) => {
   if (exist) {
     exist.quantity += quantity;
   } else {
-    cartItems.push({
-      name: obj.name,
-      price: obj.price,
-      quantity,
-    });
+    let newObj = {}
+    newObj.menu = obj
+    newObj.jumlah = quantity
+    newObj.subtotal = obj.price * quantity
+    cartItems.push(newObj);
   }
 };
 
