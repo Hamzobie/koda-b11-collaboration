@@ -103,7 +103,4 @@ export async function orderMenu(userAnswer) {
   }
 }
 
-console.log("test", showItem(8));
-
 export { menuSelection };
-export { menuSelection, userAnswer };
