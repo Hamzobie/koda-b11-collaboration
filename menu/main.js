@@ -77,4 +77,30 @@ const menuSelection= async(showMenu,data)=>{
     return cardItem;
 }
 
+
+async function orderMenu() {
+  console.log("  ====================== ");
+  console.log(" |         MENU         │");
+  console.log(" |======================|");
+  console.log(" │   1. Sarapan Pagi    │");
+  console.log(" │   2. Daging Sapi     │");
+  console.log(" │   3. Ayam            │");
+  console.log(" │   4. Ikan            │");
+  console.log(" │   5. Minuman         │");
+  console.log(" │   6. Makanan Penutup │");
+  console.log(" │   7. Happy Meal      │");
+  console.log(" │   8. Camilan         │");
+  console.log(" │   0. Keluar          │");
+  console.log("  ====================== ");
+  console.log();
+
+  const question1 = await userAnswer("Pilih kategori: ", {
+    switch (question1) {
+        case "1":
+            
+    }
+  });
+}
+
+
 export {menuSelection}
