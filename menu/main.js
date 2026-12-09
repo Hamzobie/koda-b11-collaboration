@@ -10,8 +10,19 @@ const addToCart = (obj, quantity) => {
   }
 };
 
+const showMenu=(data)=>{
+  const category = Object.keys(data)
+  const items = Object.values(data)
+  console.log("=============== "+category+" ===============\n")
+  items.forEach((item,index)=>{
+    console.log(index+1+". "+item.name+" : "+item.price)
+  })
+  console.log("\n=============================================")
+  console.log("Ketik 'keluar' untuk kembali ke main menu\n")
+}
+
 //showMenu is expected as a function and data is an array ex. (menuCategories[index].key)
-const menuSelection = async (showMenu, data, userAnswer) => {
+const menuSelection = async (data, userAnswer) => {
   let show = true;
 
   while (show) {
