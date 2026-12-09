@@ -10,7 +10,7 @@ const rl = readline.createInterface({
   output: process.stdout,
 });
 
-async function ask(question) {
+async function prompt(question) {
   const res = await rl.question(question);
   return parseInt(res.trim());
 }
@@ -24,14 +24,14 @@ do {
   console.log("3. Order History");
   console.log("4. Exit");
 
-  let selection = await ask("Choose option: ");
+  let selection = await prompt("Choose option: ");
 
   switch (selection) {
     case 1:
       console.log("Daftar menu");
       break;
     case 2:
-      cart(cartItems, ask, rl);
+      cart(cartItems, prompt, rl);
       break;
     case 3:
       history(historyOrder);
