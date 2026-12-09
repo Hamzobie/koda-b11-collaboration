@@ -87,7 +87,7 @@ toCart     -- false --> toHistory
 toHistory  -- true  --> history
 toHistory  -- false --> toExit
 toExit     -- true  --> exit ---> stop
-toExit     -- false --> toMainMenu
+toExit     -- false --> displayMenu
 
 inputCategory@{ shape: lean-r, label: menuCategory }
 verification1@{ label: function at **utils/verification.js**}
@@ -110,6 +110,6 @@ inputAmount ---> isRealAmount
 isRealAmount -- true  --> cart
 isRealAmount -- false  --> inputAmount
 
-cart ---> inputCheckout ---> history ---> toMainMenu
+cart ---> inputCheckout ---> history ---> displayMenu
 
 ```
