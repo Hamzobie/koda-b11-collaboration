@@ -30,7 +30,6 @@ const addToCart = (obj,quantity)=>{
 
 
 
-
 //showMenu is expected as a function and data is an array ex. (menuCategories[index].key)
 const menuSelection= async(data)=>{
     let show = true
