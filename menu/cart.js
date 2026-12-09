@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 export default async function cart(myCart, input, rl){
     console.log("=========== CART ==========")
     const cartNew = myCart
