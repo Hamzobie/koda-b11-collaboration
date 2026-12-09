@@ -1,10 +1,6 @@
 import { createInterface } from "node:readline";
 import { cartItems } from "../data/items.js";
-
-const rl = createInterface({
-  input: process.stdin,
-  output: process.stdout,
-});
+import { rl } from "../index.js";
 
 const userAnswer = (question) => {
   return new Promise((resolve) => {
@@ -80,4 +76,16 @@ const menuSelection = async (showMenu, data) => {
   return cardItem;
 };
 
-export { menuSelection };
+const showItem = (data) => {
+  const category = Object.keys(data);
+  const items = Object.values(data);
+
+  console.log("======== " + category + " ========\n");
+  items.forEach((item, index) => {
+    console.log(index + 1 + ". " + item.name + "  :  " + item.price);
+  });
+  console.log("==============================\n");
+  console.log("\nKetik 'Keluar' apabila ingin keluar dari menu ini\n");
+};
+
+export { menuSelection, userAnswer };
