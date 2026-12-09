@@ -53,7 +53,7 @@ This app is written using NodeJS.
 
    Merupakan file untuk keluar dari flow readline. Panggil fungsi ini hanya jika pengguna memutuskan keluar melalui menu.
 
-8. /utils/orderMenu.js
+8. /utils/orderMenu.js (Dapat disesuaikan)
 
    Merupakan file untuk melakukan pemesanan makanan. Menerima data kategori makanan yang dipilih dari file `menu/main.js` lalu melakukan update data `cartItems` di `data/items.js`
 
