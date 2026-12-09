@@ -56,10 +56,8 @@ do {
         const selectedCatObj = menuCategories[catChoice - 1];
 
         if (selectedCatObj) {
-          const categoryName = Object.keys(selectedCatObj)[0];
-          const selectedItems = Object.values(selectedCatObj)[0];
           loopCat = false;
-          await menuSelection(selectedItems, ask, categoryName);
+          await menuSelection(selectedCatObj, ask);
         } else {
           console.log("Kategori tidak tersedia!");
         }
