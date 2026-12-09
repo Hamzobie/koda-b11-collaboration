@@ -1,10 +1,9 @@
 import readline from "node:readline/promises";
 import verifyUserInput from "./utils/verification.js";
+import exitMenu from "./utils/exit.js";
 import displayHistory from "./menu/history.js";
 import cart from "./menu/cart.js";
-import { menuCategories, cartItems } from "./data/items.js";
-import exitMenu from "./utils/exit.js";
-import { orderMenu } from "./menu/main.js";
+import mainMenu from "./menu/main.js";
 
 export const rl = readline.createInterface({
   input: process.stdin,
@@ -34,7 +33,7 @@ do {
 
   switch (selection) {
     case 1:
-      await orderMenu(prompt);
+      await mainMenu(prompt);
       break;
     case 2:
       await cart(prompt);
