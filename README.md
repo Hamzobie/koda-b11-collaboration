@@ -11,6 +11,14 @@ Features:
 
 This app is written using NodeJS.
 
+# PASTIKAN SEBELUM PULL REQUEST
+
+1. Pastikan pekerjaan tidak sedang dilakukan juga oleh orang lain (cek trello).
+2. Pastikan folder project sudah yang paling terbaru.
+3. Pastikan kodemu jalan di lokal.
+4. Gunakan `data/items.js` sebagai satu-satunya sumber data.
+5. Gunakan interface readline dari `index.js` saja agar tidak terjadi glitch terminal.
+
 # Fungsi folder
 
 1. index.js
