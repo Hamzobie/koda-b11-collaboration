@@ -3,22 +3,21 @@
 const verifyUserInput = {
   menu :(input, category, cart, history)=>{
     switch (input) {
-      case "1":
+      case 1:
         console.clear()
         category
         break;
-      case "2":
+      case 2:
         console.clear()
         cart
         break;
-      case "3":
+      case 3:
         console.clear()
         history
         break;
-      case "4":
+      case 4:
         console.clear()
-        return false
-        break;
+        return false;
       default:
         break;
     }
@@ -44,7 +43,7 @@ const verifyUserInput = {
     } else if(inputCode <= 0) {
       return false
     } else {
-      return inputCode
+      return true
     }
   }
 

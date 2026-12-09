@@ -52,4 +52,4 @@ const menuSelection = async (showMenu, data, userAnswer) => {
   return cartItems;
 };
 
-export { menuSelection };
+export {menuSelection}
