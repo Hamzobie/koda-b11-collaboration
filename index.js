@@ -42,7 +42,7 @@ do {
   const selection = verifyUserInput.menuOption(answer, 1, 4);
 
   switch (selection) {
-    case 1: {
+    case 1: 
       console.log("\n=== KATEGORI MENU ===");
       menuCategories.forEach((catObj, index) => {
         const catName = Object.keys(catObj)[0];
