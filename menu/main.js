@@ -12,7 +12,11 @@ const addToCart = (obj, quantity) => {
     exist.quantity += quantity;
   } else {
     let subTotal = obj.price * quantity;
-    cartItems.push({menu:obj,quantity: quantity,subTotal: subTotal });
+    let createObj = {}
+    createObj.menu = obj
+    createObj.jumlah = quantity
+    createObj.subtotal = subTotal
+    cartItems.push(createObj);
   }
 };
 
@@ -27,7 +31,7 @@ const showMenu = (data) => {
   console.log("pilih '0' untuk keluar menu\n");
 };
 
-export const menuSelection = async (data, userAnswer) => {
+const menuSelection = async (data, userAnswer) => {
   let show = true;
   let [item]=Object.values(data)
 
@@ -58,7 +62,7 @@ export const menuSelection = async (data, userAnswer) => {
   }
 };
 
-const categories = async (data,userAnswer)=>{
+const orderMenu = async (data,userAnswer)=>{
   let show = true;
 
   while(show){
@@ -76,7 +80,7 @@ const categories = async (data,userAnswer)=>{
     console.log(" │   0. Keluar          │");
     console.log("  ====================== \n");
 
-    let answer = parseInt(await userAnswer("Pilih kategori: "));
+    let answer = await userAnswer("Pilih kategori: ");
     switch (answer) {
       case 1:
         await menuSelection(data[0], userAnswer);
@@ -113,4 +117,4 @@ const categories = async (data,userAnswer)=>{
 }
 
 
-export { menuSelection, categories };
+export { menuSelection, orderMenu };
