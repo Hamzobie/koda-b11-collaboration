@@ -1,11 +1,6 @@
 import verifyUserInput from "../utils/verification.js";
 import { cartItems, menuCategories } from "../data/items.js";
 
-function separateCamelCase(str) {
-    let upperChar = str.slice(0,1).toUpperCase() + str.slice(1)
-    return upperChar.replace(/([a-z])([A-Z])/, "$1 $2");
-}
-
 const addToCart = (obj, quantity) => {
   const exist = cartItems.find((item) => item.name === obj.name);
   if (exist) {
@@ -35,7 +30,6 @@ const menuSelection = async (data, userAnswer, categoryName = "MENU") => {
     console.log("Data menu tidak tersedia.");
     return cartItems;
   }
-
   let show = true;
   let str = 0;
   let stp = 10;
