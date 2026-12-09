@@ -16,8 +16,8 @@ async function prompt(question) {
 }
 
 function separateWords(str) {
-    let upperChar = str.slice(0,1).toUpperCase() + str.slice(1)
-    return upperChar.replace(/([a-z])([A-Z])/g, "$1 $2");
+  let upperChar = str.slice(0, 1).toUpperCase() + str.slice(1);
+  return upperChar.replace(/([a-z])([A-Z])/g, "$1 $2");
 }
 
 async function ask(question) {
@@ -39,14 +39,14 @@ do {
   console.log(" └──────────────────────┘");
 
   const answer = await prompt("Choose option: ");
-  const selection = verifyUserInput.menuOption(answer, 1, 4);
+  const selection = verifyUserInput.menuItem(answer, 1, 4);
 
   switch (selection) {
-    case 1: 
+    case 1:
       console.log("\n=== KATEGORI MENU ===");
       menuCategories.forEach((catObj, index) => {
         const catName = Object.keys(catObj)[0];
-        console.log(`${index + 1}. ` + separateWords(catName))
+        console.log(`${index + 1}. ` + separateWords(catName));
       });
 
       const catChoice = await prompt("Pilih kategori (nomor): ");

@@ -10,11 +10,18 @@ const addToCart = (obj, quantity) => {
   }
 };
 
-const showMenu = (items, startIdx = 0, stopIdx = items.length, categoryName = "MENU") => {
+const showMenu = (
+  items,
+  startIdx = 0,
+  stopIdx = items.length,
+  categoryName = "MENU",
+) => {
   const visibleItems = items.slice(startIdx, stopIdx);
   console.log(`\n=============== ${categoryName} ===============\n`);
   visibleItems.forEach((item, idx) => {
-    console.log(`${startIdx + idx + 1}. ${item.name} : Rp${item.price}`);
+    console.log(
+      `${startIdx + idx + 1}. ${item.name} : Rp${item.price.toLocaleString("id-ID")}`,
+    );
   });
   console.log("\n=============================================");
   console.log("Ketik 'next' / '>' untuk lanjut, 'prev' / '<' untuk sebelumnya");
@@ -31,7 +38,7 @@ const menuSelection = async (data, userAnswer, categoryName = "MENU") => {
   while (show) {
     showMenu(data, str, stp, categoryName);
     console.log(
-      `[Info: Menampilkan ${str + 1}-${Math.min(stp, data.length)} dari ${data.length} item]`
+      `[Info: Menampilkan ${str + 1}-${Math.min(stp, data.length)} dari ${data.length} item]`,
     );
 
     if (answer.toLowerCase() == "keluar") {
