@@ -21,7 +21,7 @@ export default async function cart(myCart, input) {
     if (selection == 1) {
       return;
     } else if (selection == 2) {
-      await menuSelection(showMenu, menuCategories);
+      await menuSelection(menuCategories, input);
       await cart(myCart, input);
       return;
     } else {
@@ -42,10 +42,10 @@ export default async function cart(myCart, input) {
     console.log("----------------------");
   });
 
-  await afterCheckout(myCart, input);
+  await afterCart(myCart, input);
 }
 
-async function afterCheckout(myCart, input) {
+async function afterCart(myCart, input) {
   console.log("  ====================== ");
   console.log(" |         MENU         │");
   console.log(" |======================|");
@@ -69,7 +69,7 @@ async function afterCheckout(myCart, input) {
     return;
   } else {
     console.log("Pilihan tidak ada. Masukkan pilihan yg sesuai!");
-    await afterCheckout(myCart, input);
+    await afterCart(myCart, input);
     return;
   }
 }
