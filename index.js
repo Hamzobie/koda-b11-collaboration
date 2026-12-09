@@ -17,11 +17,14 @@ function prompt(question) {
 let start = true;
 
 do {
-  console.log("\n=== McD ===");
-  console.log("1. Menu List");
-  console.log("2. Shopping Cart");
-  console.log("3. Order History");
-  console.log("4. Exit");
+    console.log("  ====================== ");
+    console.log(" |          MCD         │");
+    console.log(" |======================|");
+    console.log(" │  1. Menu List        │");
+    console.log(" │  2. Shopping Cart    │");
+    console.log(" │  3. Order History    │");
+    console.log(" │  4. Exit             │");
+    console.log("  ====================== ");
 
   let selection = Number(await prompt("Choose option: "));
 
