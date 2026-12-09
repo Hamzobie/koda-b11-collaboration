@@ -1,6 +1,6 @@
 const exitMenu = (rl) => {
   console.clear();
-  console.log("\nThank You\n");
+  console.log("\nThanks For Coming!\n");
   rl.close();
   process.exit(0);
 };
