@@ -16,36 +16,32 @@ function prompt(question) {
   return rl.question(question);
 }
 
-const displayMenu = async () => {
-  let start = true;
+let start = true;
 
-  do {
-    console.log("\n=== McD ===");
-    console.log("1. Menu List");
-    console.log("2. Shopping Cart");
-    console.log("3. Order History");
-    console.log("4. Exit");
+do {
+  console.log("\n=== McD ===");
+  console.log("1. Menu List");
+  console.log("2. Shopping Cart");
+  console.log("3. Order History");
+  console.log("4. Exit");
 
-    let selection = Number(await prompt("Choose option: "));
+  let selection = Number(await prompt("Choose option: "));
 
-    switch (selection) {
-      case 1:
-        await menuSelection(menuCategories);
-        break;
-      case 2:
-        cart(cartItems, prompt, rl);
-        break;
-      case 3:
-        history(historyOrder);
-        break;
-      case 4:
-        exitMenu();
-        break;
-      default:
-        console.log("Option is not available!");
-        break;
-    }
-  } while (start);
-};
-
-displayMenu();
+  switch (selection) {
+    case 1:
+      menuSelection(menuCategories);
+      break;
+    case 2:
+      cart(cartItems, prompt, rl);
+      break;
+    case 3:
+      history(historyOrder);
+      break;
+    case 4:
+      exitMenu();
+      break;
+    default:
+      console.log("Option is not available!");
+      break;
+  }
+} while (start);
