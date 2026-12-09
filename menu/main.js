@@ -1,5 +1,4 @@
 import {createInterface} from "node:readline";
-import cardItem from "../data/items.js";
 
 const rl = createInterface({
     input : process.stdin,
