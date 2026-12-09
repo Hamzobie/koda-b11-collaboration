@@ -23,7 +23,9 @@ const showMenu = (
   const visibleItems = items.slice(startIdx, stopIdx);
   console.log(`\n=============== ${categoryName} ===============\n`);
   visibleItems.forEach((item, idx) => {
-    console.log(`${startIdx + idx + 1}. ${item.name} : Rp${item.price}`);
+    console.log(
+      `${startIdx + idx + 1}. ${item.name} : Rp${item.price.toLocaleString("id-ID")}`,
+    );
   });
   console.log("\n=============================================");
   console.log("Ketik 'next' / '>' untuk lanjut, 'prev' / '<' untuk sebelumnya");
