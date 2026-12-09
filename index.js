@@ -5,7 +5,7 @@ import history from "./menu/history.js";
 import cart from "./menu/cart.js";
 import { menuCategories, cartItems } from "./data/items.js";
 import exitMenu from "./utils/exit.js";
-import { menuSelection } from "./menu/main.js";
+import { categories} from "./menu/main.js";
 
 export const rl = readline.createInterface({
   input: process.stdin,
@@ -35,7 +35,7 @@ do {
 
   switch (selection) {
     case 1:
-      menuSelection(menuCategories);
+      await categories(menuCategories,prompt)
       break;
     case 2:
       const result = await cart(cartItems, prompt, rl);

@@ -6,52 +6,44 @@ const addToCart = (obj, quantity) => {
   if (exist) {
     exist.quantity += quantity;
   } else {
-    cartItems.push({ ...obj, quantity });
+    let subTotal = obj.price * quantity;
+    cartItems.push({menu:obj,quantity: quantity,subTotal: subTotal });
   }
 };
 
 const showMenu = (data) => {
-  const category = Object.keys(data);
-  const items = Object.values(data);
-  console.log("=============== " + category + " ===============\n");
+  const [categoryName] = Object.keys(data);
+  const [items] = Object.values(data);
+  console.log("=============== " + categoryName + " ===============\n");
   items.forEach((item, index) => {
     console.log(index + 1 + ". " + item.name + " : " + item.price);
   });
   console.log("\n=============================================");
-  console.log("Ketik 'keluar' untuk kembali ke main menu\n");
+  console.log("pilih '0' untuk keluar menu\n");
 };
 
 //showMenu is expected as a function and data is an array ex. (menuCategories[index].key)
 const menuSelection = async (data, userAnswer) => {
   let show = true;
+  let [item]=Object.values(data)
 
   while (show) {
     showMenu(data);
-    console.log(
-      `[Info: Menampilkan ${str + 1}-${Math.min(stp, data.length)} dari ${data.length} item]`,
-    );
-    let answer = (await userAnswer("Pilih menu pilihan anda : "))
-      .trim()
-      .toLowerCase();
-
-    if (answer == "keluar") {
-      open = false;
+    let answer = await userAnswer("Pilih menu pilihan anda : ");
+    if (answer == 0) {
+      show = false;
     } else {
-      const itemSelect = data[verifyUserInput.menuItem(answer, data.length)];
+      const itemSelect = item[answer-1];
       if (itemSelect) {
-        const quan = parseInt(await userAnswer("Masukan jumlah item : "));
+        let quan = await userAnswer("Masukan jumlah item : ");
         if (verifyUserInput.quantiy(quan)) {
-          addToCart(itemSelect, quan);
-          console.log("Berhasil ditambahkan ke Keranjang");
-          const cont = (
-            await userAnswer("Apakah ingin lanjut berbelanja ? (ya/tidak) : ")
-          )
-            .trim()
-            .toLowerCase();
-          if (cont === "tidak" || cont === "t") {
-            open = false;
+          addToCart(itemSelect, Number(quan));
+          console.log("Berhasil menambahkan "+itemSelect.name+" ke Keranjang"+quan);
+          const cont = await userAnswer("Apakah ingin lanjut berbelanja ? (ya=1/tidak=0) : ")
+          if (cont === 0) {
+            show = false;
           }
-        } else {
+        } else{
           console.log("Jumlah tidak valid");
         }
       } else {
@@ -60,50 +52,61 @@ const menuSelection = async (data, userAnswer) => {
     }
     console.clear();
   }
-  return cartItems;
 };
 
-export async function orderMenu(userAnswer) {
-  console.log("  ====================== ");
-  console.log(" |         MENU         │");
-  console.log(" |======================|");
-  console.log(" │   1. Sarapan Pagi    │");
-  console.log(" │   2. Daging Sapi     │");
-  console.log(" │   3. Ayam            │");
-  console.log(" │   4. Ikan            │");
-  console.log(" │   5. Minuman         │");
-  console.log(" │   6. Makanan Penutup │");
-  console.log(" │   7. Happy Meal      │");
-  console.log(" │   8. Camilan         │");
-  console.log(" │   0. Keluar          │");
-  console.log("  ====================== ");
-  console.log();
+const categories = async (data,userAnswer)=>{
+  let show = true;
 
-  const question1 = await userAnswer("Pilih kategory: ");
+  while(show){
+     console.log("  ====================== ");
+    console.log(" |         MENU         │");
+    console.log(" |======================|");
+    console.log(" │   1. Sarapan Pagi    │");
+    console.log(" │   2. Daging Sapi     │");
+    console.log(" │   3. Ayam            │");
+    console.log(" │   4. Ikan            │");
+    console.log(" │   5. Minuman         │");
+    console.log(" │   6. Makanan Penutup │");
+    console.log(" │   7. Happy Meal      │");
+    console.log(" │   8. Camilan         │");
+    console.log(" │   0. Keluar          │");
+    console.log("  ====================== \n");
 
-  switch (question1) {
-    case "1":
-      menuSelection(menuCategories[0], userAnswer);
-    case "2":
-      menuSelection(menuCategories[1], userAnswer);
-    case "3":
-      menuSelection(menuCategories[2], userAnswer);
-    case "4":
-      menuSelection(menuCategories[3], userAnswer);
-    case "5":
-      menuSelection(menuCategories[4], userAnswer);
-    case "6":
-      menuSelection(menuCategories[5], userAnswer);
-    case "7":
-      menuSelection(menuCategories[6], userAnswer);
-    case "8":
-      menuSelection(menuCategories[7], userAnswer);
-    case "0":
-      break;
+    let answer = parseInt(await userAnswer("Pilih kategori: "));
+    switch (answer) {
+      case 1:
+        await menuSelection(data[0], userAnswer);
+        break;
+      case 2:
+        await menuSelection(data[1], userAnswer);
+        break;
+      case 3:
+        await menuSelection(data[2], userAnswer);
+        break;
+      case 4:
+        await menuSelection(data[3], userAnswer);
+        break;
+      case 5:
+        await menuSelection(data[4], userAnswer);
+        break;
+      case 6:
+        await menuSelection(data[5], userAnswer);
+        break;
+      case 7:
+        await menuSelection(data[6], userAnswer);
+        break;
+      case 8:
+        await menuSelection(data[7], userAnswer);
+        break;
+      case 0:
+        show = false
+        break;
+      default :
+        console.log("input tidak diterima")
+        break;
+    };
   }
 }
 
-console.log("test", showItem(8));
 
-export { menuSelection };
-export { menuSelection, userAnswer };
+export { menuSelection, categories };
