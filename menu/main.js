@@ -19,11 +19,11 @@ const userAnswer = (question) =>{
 }
 
 const addToCart = (obj,quantity)=>{
-    const exist = cardItems.find((item => item.name === obj.name))
+    const exist = cardItem.find((item => item.name === obj.name))
     if(exist){
         exist.quantity += quantity
     }else {
-        cardItems.push({...obj,quantity})
+        cardItem.push({...obj,quantity})
     }
     
 }
@@ -36,10 +36,11 @@ const menuSelection= async(data)=>{
     // let str = 0
     // let stp = 10
     
-    const [key,value] = Object.entries(data)
+    const category = Object.keys(data)
+    const items = Object.values(data)
     while(show){
-        console.log('====== '+key+" ======\n")
-        value.forEach((item,index) =>{
+        console.log('====== '+category+" ======\n")
+        items.forEach((item,index) =>{
             console.log(index+1+". "+item.name+"  :  "+item.price)
         })
         // console.log(`[Info: Menampilkan ${str + 1}-${Math.min(stp, data.length)} dari ${data.length} item]`);
@@ -61,7 +62,7 @@ const menuSelection= async(data)=>{
         //         stp-=10
         //     }
         }else{
-            const itemSelect = value[verifyUserInput.menuItem(answer,value.length)]
+            const itemSelect = items[verifyUserInput.menuItem(answer,items.length)]
             if(itemSelect){
                 const quan = parseInt(await userAnswer("Masukan jumlah item : "))
                 if(verifyUserInput.quantiy(quan)){
@@ -80,7 +81,7 @@ const menuSelection= async(data)=>{
         }
         console.clear()
     }
-    return cardItems;
+    return cardItem;
 }
 
 export {menuSelection,userAnswer}
