@@ -1,6 +1,6 @@
 import { cartItems } from "../data/items.js";
 import { addHistory } from "./history.js";
-import mainMenu from "./main.js";
+import { menuSelection } from "./main.js";
 import verifyUserInput from "../utils/verification.js";
 
 export default async function cart(prompt) {
@@ -21,7 +21,7 @@ export default async function cart(prompt) {
     if (selection === 1) {
       return;
     } else if (selection === 2) {
-      await mainMenu(prompt);
+      await menuSelection(prompt);
       return;
     } else {
       console.log("No option. Enter a valid choice!");
