@@ -44,7 +44,11 @@ do {
       }
       break;
     case 3:
-      history(historyOrder);
+      const displayHistory = await history(historyOrder, prompt, rl);
+      if (displayHistory === "exit") {
+        start = false;
+        exit(rl)
+      }
       break;
     case 4:
       exitMenu();
