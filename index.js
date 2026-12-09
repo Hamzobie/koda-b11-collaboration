@@ -3,7 +3,7 @@ import verifyUserInput from "./utils/verification.js";
 import exit from "./utils/exit.js";
 import history from "./menu/history.js";
 import cart from "./menu/cart.js";
-import main from "./menu/main.js";
+import {menuSelection} from "./menu/main.js";
 import { menuCategories, cartItems, historyOrder } from "./data/items.js";
 
 const rl = readline.createInterface({
@@ -28,7 +28,7 @@ do {
 
   switch (selection) {
     case 1:
-      main(menuCategories);
+      menuSelection(menuCategories);
       break;
     case 2:
       cart(cartItems, prompt, rl);
