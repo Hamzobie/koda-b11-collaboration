@@ -1,10 +1,11 @@
 import { menuSelection } from "../menu/main.js";
 import { menuCategories } from "../data/items.js";
 
-export default async function cart(myCart, input, rl) {
+export default async function cart(myCart, input) {
   console.log("");
   console.log("=========== CART ==========");
   const cartNew = myCart;
+
   if (cartNew.length === 0) {
     console.log("  ==== CART IS EMPTY === ");
     console.log(" ");
@@ -14,17 +15,21 @@ export default async function cart(myCart, input, rl) {
     console.log(" │  1. Dashboard        │");
     console.log(" │  2. Order            │");
     console.log("  ====================== ");
+
     let selection = Number(await input("Choose option: "));
     if (selection == 1) {
       return;
     } else if (selection == 2) {
       await menuSelection(showMenu, menuCategories);
+      await cart(myCart, input);
+      return;
     } else {
       console.log("No option. Enter a valid choice!");
-      await cart(myCart, input, rl);
+      await cart(myCart, input);
       return;
     }
   }
+
   cartNew.forEach(({ menu, jumlah, subtotal }) => {
     console.log("Nama :" + menu.name);
     console.log(" ");
@@ -35,10 +40,11 @@ export default async function cart(myCart, input, rl) {
     console.log("Subtotal :" + subtotal);
     console.log("----------------------");
   });
-  await afterCheckout(myCart, input, rl);
+
+  await afterCheckout(myCart, input);
 }
 
-async function afterCheckout(myCart, input, rl) {
+async function afterCheckout(myCart, input) {
   console.log("  ====================== ");
   console.log(" |         MENU         │");
   console.log(" |======================|");
@@ -54,21 +60,24 @@ async function afterCheckout(myCart, input, rl) {
     return;
   } else if (choice == 2) {
     await menuSelection(showMenu, menuCategories);
+    await cart(myCart, input);
+    return;
   } else if (choice == 3) {
-    await checkOut();
+    await checkOut(myCart, input);
+    await cart(myCart, input);
+    return;
   } else {
     console.log("Pilihan tidak ada. Masukkan pilihan yg sesuai!");
-    await afterCart();
+    await afterCheckout(myCart, input);
     return;
   }
-  return;
 }
 
 function formatRupiah(num) {
   return "Rp. " + num.toLocaleString("id-ID");
 }
 
-async function checkOut(myCart, input, rl) {
+async function checkOut(myCart, input) {
   console.log("\n========= CHECKOUT =========");
 
   const rateTax = 0.1;
@@ -104,12 +113,12 @@ async function checkOut(myCart, input, rl) {
 
     if (isNaN(pay) || pay < grandTotal) {
       console.log("\n Uang tidak cukup atau input tidak valid!\n");
-      await checkOut(myCart, input, rl);
+      await checkOut(myCart, input);
       return;
     }
     const change = pay - grandTotal;
     const trx = {
-      orderNo: Math.floor(100 + Math.random() * 900), // Contoh nomor antrian 3 digit
+      orderNo: Math.floor(100 + Math.random() * 900),
       code: "MCD-" + Date.now().toString().slice(-6),
       time: new Date().toLocaleString("id-ID"),
       customer: nameCst,
@@ -131,7 +140,7 @@ async function checkOut(myCart, input, rl) {
     return;
   } else {
     console.log("\nPilihan tidak valid. Ketik 'y' atau 'n'.\n");
-    await checkOut(myCart, input, rl);
+    await checkOut(myCart, input);
   }
 }
 
