@@ -14,6 +14,7 @@ export default async function cart(myCart, input, rl){
         if(selection == 1){
               console.log("Thank You")
               rl.close()
+              return
             } else if(selection == 2){
                 return
             } else{
@@ -21,22 +22,23 @@ export default async function cart(myCart, input, rl){
                 await cart(myCart, input, rl)
               return
             }
-        return
     }
+
     cartNew.forEach(({menu, jumlah, subtotal}) => {
-        console.log("Nama :" + menu.name)
-        console.log(" ")
-        console.log("Price :" + menu.price)
-        console.log(" ")
-        console.log("Quantity :" + jumlah)
-        console.log(" ")
-        console.log("Subtotal :" + subtotal)
-        console.log("----------------------")
-    })
-    await afterCart()
+    console.log("Nama :" + menu.name)
+    console.log(" ")
+    console.log("Price :" + menu.price)
+    console.log(" ")
+    console.log("Quantity :" + jumlah)
+    console.log(" ")
+    console.log("Subtotal :" + subtotal)
+    console.log("----------------------")
+})
+    await afterCart(myCart, input, rl)
+    
 }
 
-async function afterCart(){
+async function afterCart(myCart, input, rl){
     console.log("  ====================== ");
     console.log(" |         MENU         │");
     console.log(" |======================|");

@@ -34,7 +34,7 @@ do {
       console.log("Daftar menu");
       break;
     case 2:
-      cart(cartItems, prompt, rl);
+      await cart(cartItems, prompt, rl);
       break;
     case 3:
       history(historyOrder);
