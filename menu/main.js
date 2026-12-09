@@ -1,5 +1,5 @@
-import verifyUserInput from "../utils/verification";
-import { cartItems } from "../data/items";
+import verifyUserInput from "../utils/verification.js";
+import { cartItems } from "../data/items.js";
 
 const addToCart = (obj, quantity) => {
   const exist = cartItems.find((item) => item.name === obj.name);
