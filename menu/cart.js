@@ -1,3 +1,6 @@
+import { menuSelection } from "../menu/main.js";
+import { menuCategories } from "../data/items.js";
+
 export default async function cart(myCart, input, rl) {
   console.log("");
   console.log("=========== CART ==========");
@@ -9,16 +12,17 @@ export default async function cart(myCart, input, rl) {
     console.log(" |         MENU         │");
     console.log(" |======================|");
     console.log(" │  1. Dashboard        │");
-    console.log(" │  2. Exit             │");
+    console.log(" │  2. Order            │");
     console.log("  ====================== ");
     let selection = Number(await input("Choose option: "));
     if (selection == 1) {
       return;
     } else if (selection == 2) {
-      return "exit";
+      await menuSelection(showMenu, menuCategories);
     } else {
       console.log("No option. Enter a valid choice!");
-      return await cart(myCart, input, rl);
+      await cart(myCart, input, rl);
+      return;
     }
   }
   cartNew.forEach(({ menu, jumlah, subtotal }) => {
@@ -31,36 +35,33 @@ export default async function cart(myCart, input, rl) {
     console.log("Subtotal :" + subtotal);
     console.log("----------------------");
   });
-  return await afterCheckout(myCart, input, rl);
+  await afterCheckout(myCart, input, rl);
 }
 
 async function afterCheckout(myCart, input, rl) {
   console.log("  ====================== ");
   console.log(" |         MENU         │");
   console.log(" |======================|");
-  console.log(" │  1. Keluar           │");
-  console.log(" │  2. Dashboard        │");
-  console.log(" │  3. Pesan lagi       │");
-  console.log(" │  4. Checkout         │");
+  console.log(" │  1. Dashboard        │");
+  console.log(" │  2. Order again      │");
+  console.log(" │  3. Checkout         │");
   console.log("  ====================== ");
 
   const answer = await input("Pilihan kamu: ");
   const choice = Number(answer);
 
   if (choice == 1) {
-    console.log("Thank You");
-    return "exit";
+    return;
   } else if (choice == 2) {
-    return await dash();
+    await menuSelection(showMenu, menuCategories);
   } else if (choice == 3) {
-    return await menu();
-  } else if (choice == 4) {
-    await checkOut(myCart, input, rl);
-    return await cart(myCart, input, rl);
+    await checkOut();
   } else {
     console.log("Pilihan tidak ada. Masukkan pilihan yg sesuai!");
-    return await afterCheckout(myCart, input, rl);
+    await afterCart();
+    return;
   }
+  return;
 }
 
 function formatRupiah(num) {
