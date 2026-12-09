@@ -20,6 +20,7 @@ async function prompt(question) {
 let start = true;
 
 do {
+
   console.log("")
   console.log("  ====================== ")
   console.log(" |         McD          │")
