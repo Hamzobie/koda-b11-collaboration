@@ -17,7 +17,7 @@ const verifyUserInput = {
         break;
       case "4":
         console.clear()
-
+        return false
         break;
       default:
         break;
