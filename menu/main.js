@@ -1,5 +1,5 @@
 import verifyUserInput from "../utils/verification.js";
-import { cartItems, menuCategories } from "../data/items.js";
+import { cartItems } from "../data/items.js";
 
 const addToCart = (obj, quantity) => {
   const exist = cartItems.find((item) => item.name === obj.name);
@@ -38,8 +38,8 @@ const menuSelection = async (data, userAnswer) => {
     } else {
       const itemSelect = item[verifyUserInput.menuItem(answer, data.length)];
       if (itemSelect) {
-        let quan = await userAnswer("Masukan jumlah item : ");
-        if (verifyUserInput.quantiy(quan)) {
+        let quan = await verifyUserInput.quantiy(userAnswer)
+        if (quan) {
           addToCart(itemSelect, quan);
           console.log("Berhasil ditambahkan ke Keranjang");
           const cont = (
@@ -68,14 +68,10 @@ const categories = async (data,userAnswer)=>{
      console.log("  ====================== ");
     console.log(" |         MENU         │");
     console.log(" |======================|");
-    console.log(" │   1. Sarapan Pagi    │");
-    console.log(" │   2. Daging Sapi     │");
-    console.log(" │   3. Ayam            │");
-    console.log(" │   4. Ikan            │");
-    console.log(" │   5. Minuman         │");
-    console.log(" │   6. Makanan Penutup │");
-    console.log(" │   7. Happy Meal      │");
-    console.log(" │   8. Camilan         │");
+    data.forEach((data,index)=>{
+      let [category] = Object.keys(data)
+      console.log(`${index}. ${category}`);
+    })
     console.log(" │   0. Keluar          │");
     console.log("  ====================== \n");
 
