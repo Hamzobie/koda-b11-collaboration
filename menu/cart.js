@@ -7,14 +7,13 @@ export default async function cart(myCart, input, rl) {
     console.log("  ====================== ");
     console.log(" |         MENU         │");
     console.log(" |======================|");
-    // need to clarify "keluar" option action, is it exit back to main menu or exit the program
     console.log(" │  1. Keluar           │");
     console.log(" │  2. Dashboard        │");
     console.log("  ====================== ");
     let selection = Number(await input("Choose option: "));
-    // please review again the logic flow for cart menu
     if (selection == 1) {
-      return;
+      console.log("Thank You");
+      rl.close();
     } else if (selection == 2) {
       return;
     } else {
