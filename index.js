@@ -45,5 +45,3 @@ do {
       break;
   }
 } while (start);
-
-rl.close();
