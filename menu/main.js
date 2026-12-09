@@ -1,18 +1,21 @@
+import { cartItems } from "../data/items";
+import verifyUserInput from "../utils/verification";
+
 const addToCart = (obj, quantity) => {
-  const exist = cardItem.find((item) => item.name === obj.name);
+  const exist = cartItems.find((item) => item.name === obj.name);
   if (exist) {
     exist.quantity += quantity;
   } else {
-    cardItem.push({ ...obj, quantity });
+    cartItems.push({ ...obj, quantity });
   }
 };
+
+
 
 //showMenu is expected as a function and data is an array ex. (menuCategories[index].key)
 const menuSelection = async (showMenu, data, userAnswer) => {
   let show = true;
   let open = true;
-  let str = 0;
-  let stp = 10;
 
   while (show) {
     showMenu(data);
@@ -25,23 +28,11 @@ const menuSelection = async (showMenu, data, userAnswer) => {
 
     if (answer == "keluar") {
       open = false;
-    } else if (answer === "next" || answer === ">") {
-      if (stp < data.item.length) {
-        console.clear();
-        str += 10;
-        stp += 10;
-      }
-    } else if (answer === "prev" || answer === "<") {
-      if (str >= 10) {
-        console.clear();
-        str -= 10;
-        stp -= 10;
-      }
     } else {
-      const itemSelect = data[Number(answer) - 1];
+      const itemSelect = data[verifyUserInput.menuItem(answer,data.length)];
       if (itemSelect) {
         const quan = parseInt(await userAnswer("Masukan jumlah item : "));
-        if (quan > 0) {
+        if (verifyUserInput.quantiy(quan)) {
           addToCart(itemSelect, quan);
           console.log("Berhasil ditambahkan ke Keranjang");
           const cont = (
@@ -61,7 +52,7 @@ const menuSelection = async (showMenu, data, userAnswer) => {
     }
     console.clear();
   }
-  return cardItem;
+  return cartItems;
 };
 
 export { menuSelection };
