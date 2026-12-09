@@ -37,7 +37,7 @@ do {
       history(historyOrder);
       break;
     case 4:
-      exitMenu();
+      exitMenu(rl);
       break;
     default:
       console.log("Option is not available!");

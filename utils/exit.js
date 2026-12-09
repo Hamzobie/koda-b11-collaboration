@@ -1,6 +1,4 @@
-import { rl } from "../index.js";
-
-const exitMenu = () => {
+const exitMenu = (rl) => {
   console.clear();
   console.log("\nThank You\n");
   rl.close();
