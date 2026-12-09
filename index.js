@@ -3,14 +3,8 @@ import verifyUserInput from "./utils/verification.js";
 import exit from "./utils/exit.js";
 import history from "./menu/history.js";
 import cart from "./menu/cart.js";
-<<<<<<< HEAD
 import { menuCategories, cartItems, historyOrder } from "./data/items.js";
 import { menuSelection } from "./menu/main.js";
-=======
-import { menuCategories, cartItems } from "./data/items.js";
-import exitMenu from "./utils/exit.js";
-import { orderMenu } from "./menu/main.js";
->>>>>>> origin/main
 
 export const rl = readline.createInterface({
   input: process.stdin,
@@ -20,6 +14,11 @@ export const rl = readline.createInterface({
 async function prompt(question) {
   const res = await rl.question(question);
   return parseInt(res.trim());
+}
+
+function separateWords(str) {
+    let upperChar = str.slice(0,1).toUpperCase() + str.slice(1)
+    return upperChar.replace(/([a-z])([A-Z])/g, "$1 $2");
 }
 
 async function ask(question) {
@@ -43,12 +42,11 @@ do {
   let selection = await prompt("Choose option: ");
 
   switch (selection) {
-<<<<<<< HEAD
     case 1: {
       console.log("\n=== KATEGORI MENU ===");
       menuCategories.forEach((catObj, index) => {
         const catName = Object.keys(catObj)[0];
-        console.log(`${index + 1}. ${catName}`);
+        console.log(`${index + 1}. ` + separateWords(catName))
       });
 
       const catChoice = await prompt("Pilih kategori (nomor): ");
@@ -61,10 +59,6 @@ do {
       } else {
         console.log("Kategori tidak tersedia!");
       }
-=======
-    case 1:
-      await orderMenu(prompt);
->>>>>>> origin/main
       break;
     }
     case 2: {
