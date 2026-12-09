@@ -1,5 +1,4 @@
 export default async function cart(myCart, input, rl) {
-
     console.log("")
     console.log("=========== CART ==========")
     const cartNew = myCart
@@ -17,13 +16,11 @@ export default async function cart(myCart, input, rl) {
             return
         } else if (selection == 2) {
             return "exit"
-            rl.close()
         } else {
             console.log("No option. Enter a valid choice!")
             await cart(myCart, input, rl)
             return
         }
-        return
     }
     cartNew.forEach(({ menu, jumlah, subtotal }) => {
         console.log("Nama :" + menu.name)
@@ -35,7 +32,40 @@ export default async function cart(myCart, input, rl) {
         console.log("Subtotal :" + subtotal)
         console.log("----------------------")
     })
+    await afterCheckout(myCart, input, rl)
 }
+
+async function afterCheckout(myCart, input, rl){
+    console.log("  ====================== ");
+    console.log(" |         MENU         │");
+    console.log(" |======================|");
+    console.log(" │  1. Keluar           │");
+    console.log(" │  2. Dashboard        │");
+    console.log(" │  3. Pesan lagi       │");
+    console.log(" │  4. Checkout         │");
+    console.log("  ====================== ");
+
+    const answer = await input("Pilihan kamu: ")
+    const choice = Number(answer)
+
+    if(choice == 1){
+        console.log("Thank You")
+        rl.close()
+    }else if(choice == 2){
+        await dash()
+    }else if(choice == 3){
+        await menu() 
+    }else if(choice == 4){
+        await checkOut()
+    }else{
+        console.log("Pilihan tidak ada. Masukkan pilihan yg sesuai!")
+        await afterCart()
+        return
+    }
+    return
+
+}
+
 function formatRupiah(num) {
   return "Rp. " + num.toLocaleString("id-ID");
 }
