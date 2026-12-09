@@ -16,8 +16,8 @@ async function prompt(question) {
 }
 
 function separateWords(str) {
-    let upperChar = str.slice(0,1).toUpperCase() + str.slice(1)
-    return upperChar.replace(/([a-z])([A-Z])/g, "$1 $2");
+  let upperChar = str.slice(0, 1).toUpperCase() + str.slice(1)
+  return upperChar.replace(/([a-z])([A-Z])/g, "$1 $2");
 }
 
 async function ask(question) {
@@ -42,7 +42,7 @@ do {
   const selection = verifyUserInput.menuOption(answer, 1, 4);
 
   switch (selection) {
-    case 1: {
+    case 1:
       console.log("\n=== KATEGORI MENU ===");
       menuCategories.forEach((catObj, index) => {
         const catName = Object.keys(catObj)[0];
