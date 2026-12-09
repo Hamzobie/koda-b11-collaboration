@@ -6,15 +6,20 @@ const addToCart = (obj, quantity) => {
   if (exist) {
     exist.quantity += quantity;
   } else {
-    let newObj = {}
-    newObj.menu = obj
-    newObj.jumlah = quantity
-    newObj.subtotal = obj.price * quantity
+    let newObj = {};
+    newObj.menu = obj;
+    newObj.jumlah = quantity;
+    newObj.subtotal = obj.price * quantity;
     cartItems.push(newObj);
   }
 };
 
-const showMenu = (items, startIdx = 0, stopIdx = items.length, categoryName = "MENU") => {
+const showMenu = (
+  items,
+  startIdx = 0,
+  stopIdx = items.length,
+  categoryName = "MENU",
+) => {
   const visibleItems = items.slice(startIdx, stopIdx);
   console.log(`\n=============== ${categoryName} ===============\n`);
   visibleItems.forEach((item, idx) => {
@@ -35,7 +40,7 @@ const menuSelection = async (data, userAnswer, categoryName = "MENU") => {
   while (show) {
     showMenu(data, str, stp, categoryName);
     console.log(
-      `[Info: Menampilkan ${str + 1}-${Math.min(stp, data.length)} dari ${data.length} item]`
+      `[Info: Menampilkan ${str + 1}-${Math.min(stp, data.length)} dari ${data.length} item]`,
     );
 
     if (answer.toLowerCase() == "keluar") {
@@ -57,7 +62,7 @@ const menuSelection = async (data, userAnswer, categoryName = "MENU") => {
           if (cont.toLowerCase() === "tidak" || cont.toLowerCase() === "t") {
             open = false;
           }
-        } else{
+        } else {
           console.log("Jumlah tidak valid");
         }
       } else {
