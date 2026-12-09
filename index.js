@@ -3,7 +3,7 @@ import verifyUserInput from "./utils/verification.js";
 import exit from "./utils/exit.js";
 import history from "./menu/history.js";
 import cart from "./menu/cart.js";
-import { menuCategories, cartItems } from "./data/items.js";
+import { menuCategories, cartItems, historyOrder } from "./data/items.js";
 import exitMenu from "./utils/exit.js";
 import { menuSelection } from "./menu/main.js";
 
@@ -38,14 +38,10 @@ do {
       menuSelection(menuCategories);
       break;
     case 2:
-      const result = await cart(cartItems, prompt, rl);
-      if (result === "exit") {
-        start = false;
-        exit(rl)
-      }
+      await cart(cartItems, prompt);
       break;
     case 3:
-      history()
+      history(historyOrder);
       break;
     case 4:
       exitMenu();
