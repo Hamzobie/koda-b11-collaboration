@@ -10,8 +10,9 @@ const rl = readline.createInterface({
   output: process.stdout,
 });
 
-function prompt(question) {
-  return rl.question(question);
+async function prompt(question) {
+  const res = await rl.question(question);
+  return parseInt(res.trim());
 }
 
 let start = true;
@@ -26,11 +27,11 @@ do {
     console.log(" │  4. Exit             │");
     console.log("  ====================== ");
 
-  let selection = Number(await prompt("Choose option: "));
+  let selection = await prompt("Choose option: ");
 
   switch (selection) {
     case 1:
-      console.log("Daftar menu")
+      console.log("Daftar menu");
       break;
     case 2:
       cart(cartItems, prompt, rl);
