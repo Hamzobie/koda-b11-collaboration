@@ -6,50 +6,73 @@ const addToCart = (obj, quantity) => {
   if (exist) {
     exist.quantity += quantity;
   } else {
-    cartItems.push({ ...obj, quantity });
+    cartItems.push({
+      name: obj.name,
+      price: obj.price,
+      quantity,
+    });
   }
 };
 
-const showMenu=(data)=>{
-  const category = Object.keys(data)
-  const items = Object.values(data)
-  console.log("=============== "+category+" ===============\n")
-  items.forEach((item,index)=>{
-    console.log(index+1+". "+item.name+" : "+item.price)
-  })
-  console.log("\n=============================================")
-  console.log("Ketik 'keluar' untuk kembali ke main menu\n")
-}
+const showMenu = (items, startIdx = 0, stopIdx = items.length, categoryName = "MENU") => {
+  const visibleItems = items.slice(startIdx, stopIdx);
+  console.log(`\n=============== ${categoryName} ===============\n`);
+  visibleItems.forEach((item, idx) => {
+    console.log(`${startIdx + idx + 1}. ${item.name} : Rp${item.price}`);
+  });
+  console.log("\n=============================================");
+  console.log("Ketik 'next' / '>' untuk lanjut, 'prev' / '<' untuk sebelumnya");
+  console.log("Ketik 'keluar' untuk kembali ke main menu\n");
+};
 
-//showMenu is expected as a function and data is an array ex. (menuCategories[index].key)
-const menuSelection = async (data, userAnswer) => {
+const menuSelection = async (data, userAnswer, categoryName = "MENU") => {
+  if (!Array.isArray(data) || data.length === 0) {
+    console.log("Data menu tidak tersedia.");
+    return cartItems;
+  }
+
   let show = true;
+  let str = 0;
+  let stp = 10;
 
   while (show) {
-    showMenu(data);
+    showMenu(data, str, stp, categoryName);
     console.log(
-      `[Info: Menampilkan ${str + 1}-${Math.min(stp, data.length)} dari ${data.length} item]`,
+      `[Info: Menampilkan ${str + 1}-${Math.min(stp, data.length)} dari ${data.length} item]`
     );
-    let answer = (await userAnswer("Pilih menu pilihan anda : "))
-      .trim()
-      .toLowerCase();
 
-    if (answer == "keluar") {
-      open = false;
+    const rawAnswer = await userAnswer("Pilih menu pilihan anda : ");
+    const answer = String(rawAnswer).trim().toLowerCase();
+
+    if (answer === "keluar") {
+      show = false;
+    } else if (answer === "next" || answer === ">") {
+      if (stp < data.length) {
+        str += 10;
+        stp += 10;
+      }
+    } else if (answer === "prev" || answer === "<") {
+      if (str >= 10) {
+        str -= 10;
+        stp -= 10;
+      }
     } else {
-      const itemSelect = data[verifyUserInput.menuItem(answer,data.length)];
+      const idx = verifyUserInput.menuItem(answer, data.length);
+      const itemSelect = typeof idx === "number" ? data[idx] : undefined;
+
       if (itemSelect) {
-        const quan = parseInt(await userAnswer("Masukan jumlah item : "));
-        if (verifyUserInput.quantiy(quan)) {
+        const quan = Number(await userAnswer("Masukan jumlah item : "));
+        if (verifyUserInput.quantity(quan)) {
           addToCart(itemSelect, quan);
           console.log("Berhasil ditambahkan ke Keranjang");
-          const cont = (
-            await userAnswer("Apakah ingin lanjut berbelanja ? (ya/tidak) : ")
-          )
-            .trim()
-            .toLowerCase();
+
+          const contRaw = await userAnswer(
+            "Apakah ingin lanjut berbelanja ? (ya/tidak) : "
+          );
+          const cont = String(contRaw).trim().toLowerCase();
+
           if (cont === "tidak" || cont === "t") {
-            open = false;
+            show = false;
           }
         } else {
           console.log("Jumlah tidak valid");
@@ -58,9 +81,9 @@ const menuSelection = async (data, userAnswer) => {
         console.log("Pilihan tidak ada!!");
       }
     }
-    console.clear();
   }
+
   return cartItems;
 };
 
-export {menuSelection}
+export { menuSelection };
