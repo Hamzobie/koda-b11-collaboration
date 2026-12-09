@@ -50,3 +50,58 @@ This app is written using NodeJS.
    Merupakan file untuk melakukan pemesanan makanan. Menerima data kategori makanan yang dipilih dari file `menu/main.js` lalu melakukan update data `cartItems` di `data/items.js`
 
 > **_Jika ada fungsi / file yang belum dicantumkan, silakan lakukan pull request fungsi / file yang bersangkutan._**
+
+> **Agar program berjalan, gunakan fungsi prompt dari index.js yang diterima melalui parameter, jangan buat readline baru.**
+
+```mermaid
+
+flowchart TB
+
+start@{ shape: circle }
+displayMenu@{ label: main menu in **index.js** }
+input@{ shape: lean-r, label: selected }
+toMainMenu@{ shape: diam, label: selected == 1 }
+toCart@{ shape: diam, label: selected == 2 }
+toHistory@{ shape: diam, label: selected == 3 }
+toExit@{ shape: diam, label: selected == 4 }
+main@{ label: function at **menu/main.js** }
+order@{ label: function at **menu/order.js** }
+cart@{ label: function at **menu/cart.js** }
+history@{ label: function at **menu/history.js** }
+exit@{ label: function at **utils/exit.js** }
+stop@{ shape: dbl-circ }
+
+start ---> displayMenu ---> input ---> toMainMenu
+toMainMenu -- true  --> main
+toMainMenu -- false --> toCart
+toCart     -- true  --> cart
+toCart     -- false --> toHistory
+toHistory  -- true  --> history
+toHistory  -- false --> toExit
+toExit     -- true  --> exit ---> stop
+toExit     -- false --> toMainMenu
+
+inputCategory@{ shape: lean-r, label: menuCategory }
+verification1@{ label: function at **utils/verification.js**}
+verification2@{ label: function at **utils/verification.js**}
+isRealCategory@{ shape: diam, label: menuCategory == true }
+
+main ---> inputCategory ---> verification1 ---> isRealCategory
+isRealCategory -- true  --> order
+isRealCategory -- false --> inputCategory
+
+inputMenu@{ shape: lean-r, label: items }
+isRealItems@{ shape: diam, label: items == true}
+inputAmount@{ shape: lean-r, label: amount }
+isRealAmount@{ shape: lean-r, label: amount > 0 }
+
+order ---> inputMenu ---> verification2 ---> isRealItems
+isRealItems -- true  --> inputAmount
+isRealItems -- false --> inputMenu
+inputAmount ---> isRealAmount
+isRealAmount -- true  --> cart
+isRealAmount -- false  --> inputAmount
+
+cart ---> inputCheckout ---> history
+
+```
