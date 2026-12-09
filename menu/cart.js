@@ -1,3 +1,4 @@
+import { addHistory } from "./history.js";
 import { menuSelection } from "../menu/main.js"
 import { menuCategories } from "../data/items.js";
 
@@ -126,6 +127,7 @@ async function checkOut(myCart, input, rl) {
       change: change,
     };
     showReceipt(trx);
+    addHistory(trx);
     myCart.length = 0;
   } else if (confirm.toLowerCase() === "n") {
     console.log("\nCheckout dibatalkan.\n");
