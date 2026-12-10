@@ -1,4 +1,13 @@
 const verifyUserInput = {
+  menuOption: (input, min, max) => {
+    const trimmed = String(input).trim();
+    if (trimmed === "") return false;
+    const num = Number(trimmed);
+    if (Number.isNaN(num) || !Number.isInteger(num) || num < min || num > max) {
+      return false;
+    }
+    return num;
+  },
   menuItem: (input, menuLimit) => {
     const inputCode = Number(input);
     if (inputCode === "") {
@@ -11,16 +20,17 @@ const verifyUserInput = {
       return inputCode;
     }
   },
-  quantiy: (input) => {
-    const inputCode = Number(input);
-    if (input=== "") {
-      return false;
-    } else if (typeof inputCode !== "number") {
-      return false;
-    } else if (inputCode <= 0) {
-      return false;
-    } else {
-      return true;
+  quantiy: async (userAnswer) => {
+    let verify = true
+    while(verify){
+      const input = await userAnswer("Masukan jumlah item : ");
+      const inputCode = Number(input);
+      if (input=== "" || typeof inputCode !== "number"||inputCode <= 0) {
+        console.log("Inputan Salah!!")
+      } else {
+        verify = false
+        return inputCode;
+      }
     }
   },
 
@@ -30,8 +40,25 @@ const verifyUserInput = {
     }else{
       return true;
     }
-  }
-  
+  },
+  yesNo: (input) => {
+    const trimmed = String(input).trim().toLowerCase();
+    return trimmed === "y" || trimmed === "n";
+  },
+
+  nonEmptyText: (input) => {
+    return String(input).trim().length > 0;
+  },
+
+  payment: (input, grandTotal) => {
+    const trimmed = String(input).trim();
+    if (trimmed === "") return false;
+    const amount = Number(trimmed);
+    if (Number.isNaN(amount) || amount < grandTotal) {
+      return false;
+    }
+    return amount;
+  },
 };
 
 export default verifyUserInput;
