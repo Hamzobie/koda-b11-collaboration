@@ -63,4 +63,25 @@ const menuSelection = async (data, userAnswer) => {
   }
 };
 
-export { menuSelection, showMenu };
+const categories = async(menuCategories,prompt)=>{
+let loopCat = true
+do {
+  console.log("\n=== KATEGORI MENU ===");
+    menuCategories.forEach((catObj, index) => {
+    const catName = Object.keys(catObj)[0];
+    console.log(`${index+1}. ` + separateWords(catName))
+  });
+
+  const catChoice = Number(await prompt("Pilih kategori (nomor): "));
+  const selectedCatObj = menuCategories[catChoice - 1];
+
+  if (selectedCatObj) {
+    loopCat = false;
+    await menuSelection(selectedCatObj, ask);
+  } else {
+    console.log("Kategori tidak tersedia!");
+  }
+} while (loopCat == true)
+}
+
+export { menuSelection, categories };
