@@ -12,7 +12,7 @@ const verifyUserInput = {
     const inputCode = Number(input);
     if (inputCode === "") {
       return false;
-    } else if (inputCode === "") {
+    } else if (isNaN(inputCode)) {
       return false;
     } else if (inputCode <= 0 || inputCode > menuLimit) {
       return false;
@@ -25,7 +25,7 @@ const verifyUserInput = {
     while(verify){
       const input = await userAnswer("Masukan jumlah item : ");
       const inputCode = Number(input);
-      if (input=== "" || typeof inputCode !== "number"||inputCode <= 0) {
+      if (input=== "" || typeof inputCode !== "number"||inputCode <= 0 || !isNaN(inputCode)) {
         console.log("Inputan Salah!!")
       } else {
         verify = false

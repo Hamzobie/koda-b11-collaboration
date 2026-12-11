@@ -2,9 +2,10 @@ import verifyUserInput from "../utils/verification.js";
 import { cartItems } from "../data/items.js";
 
 const addToCart = (obj, quantity) => {
-  const exist = cartItems.find((item) => item.name === obj.name);
+  const exist = cartItems.find((item) => item.menu.name === obj.name);
   if (exist) {
-    exist.quantity += quantity;
+    exist.menu.jumlah += quantity;
+    exist.subtotal += quantity * exist.menu.price
   } else {
     let newObj = {}
     newObj.menu = obj
@@ -17,6 +18,7 @@ const addToCart = (obj, quantity) => {
 const showMenu = (data) => {
   const [categoryName] = Object.keys(data);
   const [items] = Object.values(data);
+  
   console.log("=============== " + categoryName + " ===============\n");
   items.forEach((item, index) => {
     console.log(index + 1 + ". " + item.name + " : " + item.price);
@@ -36,7 +38,7 @@ const menuSelection = async (data, userAnswer) => {
     if (answer == "keluar") {
       show = false;
     } else {
-      const itemSelect = item[verifyUserInput.menuItem(answer, data.length)];
+      const itemSelect = item[verifyUserInput.menuItem(answer, data.length)-1];
       if (itemSelect) {
         let quan = await verifyUserInput.quantiy(userAnswer)
         if (quan) {
@@ -70,7 +72,7 @@ const categories = async (data,userAnswer)=>{
     console.log(" |======================|");
     data.forEach((data,index)=>{
       let [category] = Object.keys(data)
-      console.log(`${index}. ${category}`);
+      console.log(`|${index+1}. ${category}   |`);
     })
     console.log(" │   0. Keluar          │");
     console.log("  ====================== \n");
