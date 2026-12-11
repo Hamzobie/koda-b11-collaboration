@@ -23,7 +23,7 @@ const verifyUserInput = {
     while(verify){
       const input = await userAnswer("Masukan jumlah item : ");
       const inputCode = Number(input);
-      if (input=== "" || typeof inputCode !== "number"||inputCode <= 0||Number.isInteger(inputCode)) {
+      if (input=== "" || typeof inputCode !== "number"||inputCode <= 0||inputCode%1 !== 0) {
         console.log("Inputan Salah!!")
       } else {
         verify = false

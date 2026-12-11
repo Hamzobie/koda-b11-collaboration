@@ -1,5 +1,6 @@
 import verifyUserInput from "../utils/verification.js";
 import { cartItems } from "../data/items.js";
+import { separateWords } from "../index.js";
 
 const addToCart = (obj, quantity) => {
   const exist = cartItems.find((item) => item.menu.name === obj.name);
@@ -63,7 +64,7 @@ const menuSelection = async (data, userAnswer) => {
   }
 };
 
-const categories = async(menuCategories,prompt)=>{
+const categories = async(menuCategories,prompt,ask)=>{
 let loopCat = true
 do {
   console.log("\n=== KATEGORI MENU ===");

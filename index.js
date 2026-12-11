@@ -16,6 +16,16 @@ async function prompt(question) {
   return res.trim();
 }
 
+export function separateWords(str) {
+  let upperChar = str.slice(0, 1).toUpperCase() + str.slice(1)
+  return upperChar.replace(/([a-z])([A-Z])/g, "$1 $2");
+}
+
+async function ask(question) {
+  const res = await rl.question(question);
+  return res.trim();
+}
+
 let start = true;
 
 do {
@@ -34,7 +44,7 @@ do {
 
   switch (selection) {
     case 1:
-      await categories(menuCategories,prompt);
+      await categories(menuCategories,prompt,ask);
       break;
     case 2:
       await cart(prompt);
