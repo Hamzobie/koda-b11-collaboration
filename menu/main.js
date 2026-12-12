@@ -1,5 +1,5 @@
 import verifyUserInput from "../utils/verification.js";
-import { cartItems, menuCategories } from "../data/items.js";
+import { cartItems } from "../data/items.js";
 
 function formatRupiah(num, { withDecimal = false } = {}) {
   const value = Number(num);
@@ -18,7 +18,7 @@ function formatRupiah(num, { withDecimal = false } = {}) {
 }
 
 function separateCamelCase(str) {
-  let upperChar = str.slice(0, 1).toUpperCase() + str.slice(1);
+  const upperChar = str.slice(0, 1).toUpperCase() + str.slice(1);
   return upperChar.replace(/([a-z])([A-Z])/, "$1 $2");
 }
 
@@ -39,9 +39,9 @@ const addToCart = (obj, quantity) => {
 const showMenu = (data) => {
   const category = Object.keys(data);
   const items = Object.values(data)[0];
-  console.log("=============== " + separateCamelCase(category.toString()) + " ===============\n");
+  console.log(`=============== ${  separateCamelCase(category.toString())  } ===============\n`);
  items.forEach((item, index) => {
-    console.log(index + 1 + ". " + item.name + " :" + formatRupiah(item.price));
+    console.log(`${index + 1  }. ${  item.name  } :${  formatRupiah(item.price)}`);
   });
   console.log("\n=============================================");
   console.log("Ketik 'keluar' untuk kembali ke main menu\n");
