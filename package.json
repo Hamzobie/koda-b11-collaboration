@@ -1,23 +1,26 @@
 {
   "name": "koda-b11-collaboration",
-  "type": "module",
   "version": "0.0.1",
   "description": "CLI App to make order from MC Donald",
-  "main": "index.js",
-  "scripts": {
-    "start": "node index"
+  "keywords": [
+    "KodaAcademy"
+  ],
+  "homepage": "https://github.com/fulsep/koda-b11-collaboration#readme",
+  "bugs": {
+    "url": "https://github.com/buckyhelmsmash/koda-b11-collaboration/issues"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/fulsep/koda-b11-collaboration.git"
   },
-  "keywords": [
-    "KodaAcademy"
-  ],
-  "author": "",
   "license": "ISC",
-  "bugs": {
-    "url": "https://github.com/buckyhelmsmash/koda-b11-collaboration/issues"
+  "author": "",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index"
   },
-  "homepage": "https://github.com/fulsep/koda-b11-collaboration#readme"
+  "dependencies": {
+    "package": "^1.0.1"
+  }
 }
