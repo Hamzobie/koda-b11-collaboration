@@ -9,7 +9,7 @@ function separateCamelCase(str) {
 
 const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-const clearScreen = () => {
+export const clearScreen = () => {
   console.clear();
   process.stdout.write("\x1b[3J\x1b[2J\x1b[H");
 };
@@ -40,7 +40,7 @@ const showMenu = (data) => {
 
   items.forEach((item, index) => {
     console.log(
-      ` │ ${(index + 1).toString().padEnd(2)}. ${item.name.padEnd(30)} : ${formatRupiah(item.price).padEnd(17)} │`,
+      ` │ ${(index + 1).toString().padEnd(1)}. ${item.name.padEnd(30)} : ${formatRupiah(item.price).padEnd(17)} │`,
     );
   });
   console.log(`${" │ b . Back".padEnd(58)}│`);
@@ -114,7 +114,6 @@ const formatCategoryLabel = (str) => {
 };
 
 const categories = async (data, userAnswer) => {
-  console.clear();
   let show = true;
 
   while (show) {

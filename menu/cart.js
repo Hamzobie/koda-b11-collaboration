@@ -1,5 +1,5 @@
 import { addHistory } from "./history.js";
-import { categories } from "./main.js";
+import { categories, clearScreen } from "./main.js";
 import { cartItems } from "../data/items.js";
 import verifyUserInput from "../utils/verification.js";
 import { menuCategories } from "../data/items.js";
@@ -22,6 +22,7 @@ export default async function cart(prompt) {
     const answer = (await prompt("Choose an option: ")).trim().toLowerCase();
 
     if (answer === "b") {
+      clearScreen();
       return;
     }
 
@@ -36,6 +37,7 @@ export default async function cart(prompt) {
       return;
     }
   } else {
+    clearScreen();
     console.log(" ┌────────────────────────────────────────────────────────┐");
     console.log(" │                          CART                          │");
     console.log(" ├────────────────────────────────────────────────────────┤");
@@ -51,9 +53,9 @@ export default async function cart(prompt) {
         ` │ ${(i + 1).toString().padEnd(2)}. ${item.menu.name.padEnd(32)} ${item.jumlah.toString().padStart(2)} x ${formatRupiah(item.menu.price).padStart(12)} │`,
       );
     }
-    const totalItemPcs = `${totalItem} Pcs`
+    const totalItemPcs = `${totalItem} Pcs`;
     console.log(" ├────────────────────────────────────────────────────────┤");
-    console.log(` │ Total Item : ${(totalItemPcs).padStart(41)} │`);
+    console.log(` │ Total Item : ${totalItemPcs.padStart(41)} │`);
     console.log(` │ Price      : ${formatRupiah(totalHarga).padStart(41)} │`);
     console.log(" └────────────────────────────────────────────────────────┘");
   }
@@ -73,6 +75,7 @@ async function afterCart(prompt) {
   const answer = (await prompt("Choose an option: ")).trim().toLowerCase();
 
   if (answer === "b") {
+    clearScreen();
     return;
   }
 
@@ -93,6 +96,7 @@ async function afterCart(prompt) {
 }
 
 async function checkOut(prompt) {
+  clearScreen();
   console.log(
     " ┌─────────────────────────────────────────────────────────────────┐",
   );
@@ -183,11 +187,12 @@ async function checkOut(prompt) {
 }
 
 function showReceipt(trx) {
-  const orderNo = `#${trx.orderNo}`
+  clearScreen();
+  const orderNo = `#${trx.orderNo}`;
   console.log(" ┌────────────────────────────────────────────────────────┐");
   console.log(" │                    McDonald's Cibubur                  │");
   console.log(" ├────────────────────────────────────────────────────────┤");
-  console.log(` │ No. Pesanan : ${(orderNo).padEnd(40)} │`);
+  console.log(` │ No. Pesanan : ${orderNo.padEnd(40)} │`);
   console.log(` │ Kode Struk  : ${String(trx.code).padEnd(40)} │`);
   console.log(` │ Waktu       : ${String(trx.time).padEnd(40)} │`);
   console.log(` │ Pemesan     : ${String(trx.customer).padEnd(40)} │`);
@@ -195,12 +200,12 @@ function showReceipt(trx) {
 
   trx.items.forEach((item, index) => {
     const totalItem = item.price * item.amount;
-    const formattedStr = `${item.amount}x @ ${formatRupiah(item.price)}`
+    const formattedStr = `${item.amount}x @ ${formatRupiah(item.price)}`;
     console.log(
       ` │ ${(index + 1).toString().padStart(2)}. ${item.name.padEnd(50)} │`,
     );
     console.log(
-      ` │     ${(formattedStr).padEnd(36)}${formatRupiah(totalItem).padStart(14)} │`,
+      ` │     ${formattedStr.padEnd(36)}${formatRupiah(totalItem).padStart(14)} │`,
     );
   });
 
