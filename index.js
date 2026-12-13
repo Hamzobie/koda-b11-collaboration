@@ -2,10 +2,10 @@ import { mainScreen } from "./src/screens/main.js";
 import { categoryScreen } from "./src/screens/category.js";
 import { itemScreen } from "./src/screens/item.js";
 import { quantityScreen } from "./src/screens/quantity.js";
-import {
-  legacyCartScreen,
-  legacyHistoryScreen,
-} from "./src/screens/bridges.js";
+import { cartScreen } from "./src/screens/cart.js";
+import { checkoutScreen } from "./src/screens/checkout.js";
+import { receiptScreen } from "./src/screens/receipt.js";
+import { legacyHistoryScreen } from "./src/screens/bridges.js";
 import exitMenu from "./src/utils/exit.js";
 
 const screens = {
@@ -13,7 +13,9 @@ const screens = {
   category: categoryScreen,
   item: itemScreen,
   quantity: quantityScreen,
-  cart: legacyCartScreen,
+  cart: cartScreen,
+  checkout: checkoutScreen,
+  receipt: receiptScreen,
   history: legacyHistoryScreen,
 };
 
