@@ -6,10 +6,12 @@ import { menuCategories } from "../data/items.js";
 import { formatRupiah } from "../utils/currency.js";
 
 export default async function cart(prompt) {
-  console.log("\n─────────── CART ───────────");
-
   if (cartItems.length === 0) {
-    console.log("  ─── CART IS EMPTY ──── \n");
+    console.log(" ┌──────────────────────┐");
+    console.log(" │   CART IS EMPTY      │");
+    console.log(" └──────────────────────┘");
+
+    console.log("\n");
     console.log(" ┌──────────────────────┐");
     console.log(" │         MENU         │");
     console.log(" ├──────────────────────┤");
@@ -34,6 +36,9 @@ export default async function cart(prompt) {
       return;
     }
   } else {
+    console.log(" ┌────────────────────────────────────────────────────────┐");
+    console.log(" │                          CART                          │");
+    console.log(" ├────────────────────────────────────────────────────────┤");
     let totalItem = 0;
     let totalHarga = 0;
     for (let i = 0; i < cartItems.length; i++) {
@@ -43,13 +48,13 @@ export default async function cart(prompt) {
       totalHarga = totalHarga + subTotal;
 
       console.log(
-        `${i + 1}. ${item.menu.name} ${item.jumlah} x ${formatRupiah(item.menu.price)}`,
+        ` │ ${(i + 1).toString().padEnd(2)}. ${item.menu.name.padEnd(32)} ${item.jumlah.toString().padStart(2)} x ${formatRupiah(item.menu.price).padStart(12)} │`,
       );
     }
-    console.log("----------------------");
-    console.log(`Total Item : ${totalItem} Pcs`);
-    console.log(`Price : ${formatRupiah(totalHarga)}`);
-    console.log("----------------------");
+    console.log(" ├────────────────────────────────────────────────────────┤");
+    console.log(` │ Total Item : ${(totalItem + " Pcs").padStart(41)} │`);
+    console.log(` │ Price      : ${formatRupiah(totalHarga).padStart(41)} │`);
+    console.log(" └────────────────────────────────────────────────────────┘");
   }
 
   await afterCart(prompt);
@@ -87,7 +92,15 @@ async function afterCart(prompt) {
 }
 
 async function checkOut(prompt) {
-  console.log("\n───────── CHECKOUT ─────────");
+  console.log(
+    " ┌─────────────────────────────────────────────────────────────────┐",
+  );
+  console.log(
+    " │                            CHECKOUT                             │",
+  );
+  console.log(
+    " ├─────────────────────────────────────────────────────────────────┤",
+  );
 
   const rateTax = 0.1;
   const subTotalOrder = cartItems.reduce(
@@ -99,14 +112,20 @@ async function checkOut(prompt) {
 
   cartItems.forEach(({ menu, jumlah, subtotal }, index) => {
     console.log(
-      `${index + 1}. ${menu.name} (${jumlah} x ${formatRupiah(menu.price)}) = ${formatRupiah(subtotal)}`,
+      ` │ ${(index + 1).toString().padEnd(1)}. ${menu.name.padEnd(30)} (${jumlah.toString().padStart(2)} x ${formatRupiah(menu.price).padStart(9)}) = ${formatRupiah(subtotal).padStart(10)} │`,
     );
   });
-  console.log("-------------------------------");
-  console.log(`Total Order : ${formatRupiah(subTotalOrder)}`);
-  console.log(`PB1 (10%)     : ${formatRupiah(tax)}`);
-  console.log(`Total Payment   : ${formatRupiah(grandTotal)}`);
-  console.log("===============================\n");
+  console.log(
+    " ├─────────────────────────────────────────────────────────────────┤",
+  );
+  console.log(
+    ` │ Total Order   : ${formatRupiah(subTotalOrder).padStart(47)} │`,
+  );
+  console.log(` │ PB1 (10%)     : ${formatRupiah(tax).padStart(47)} │`);
+  console.log(` │ Total Payment : ${formatRupiah(grandTotal).padStart(47)} │`);
+  console.log(
+    " └─────────────────────────────────────────────────────────────────┘",
+  );
 
   const confirm = (await prompt("Confirm Payment? (y/n): "))
     .trim()
@@ -163,29 +182,35 @@ async function checkOut(prompt) {
 }
 
 function showReceipt(trx) {
-  console.log("\n           McDonald's Cibubur");
-  console.log("==============================================");
-  console.log(`No. Pesanan : #${trx.orderNo}`);
-  console.log(`Kode Struk  : ${trx.code}`);
-  console.log(`Waktu       : ${trx.time}`);
-  console.log(`Pemesan     : ${trx.customer}`);
-  console.log("----------------------------------------------");
+  console.log(" ┌────────────────────────────────────────────────────────┐");
+  console.log(" │                    McDonald's Cibubur                  │");
+  console.log(" ├────────────────────────────────────────────────────────┤");
+  console.log(` │ No. Pesanan : ${("#" + trx.orderNo).padEnd(40)} │`);
+  console.log(` │ Kode Struk  : ${String(trx.code).padEnd(40)} │`);
+  console.log(` │ Waktu       : ${String(trx.time).padEnd(40)} │`);
+  console.log(` │ Pemesan     : ${String(trx.customer).padEnd(40)} │`);
+  console.log(" ├────────────────────────────────────────────────────────┤");
 
   trx.items.forEach((item, index) => {
     const totalItem = item.price * item.amount;
-    console.log(`${index + 1}. ${item.name}`);
     console.log(
-      `   ${item.amount}x @ ${formatRupiah(item.price)} = ${formatRupiah(totalItem)}`,
+      ` │ ${(index + 1).toString().padStart(2)}. ${item.name.padEnd(50)} │`,
+    );
+    console.log(
+      ` │     ${(item.amount + "x @ " + formatRupiah(item.price)).padEnd(36)}${formatRupiah(totalItem).padStart(14)} │`,
     );
   });
 
-  console.log("----------------------------------------------");
-  console.log(`Order Total     : ${formatRupiah(trx.subtotal)}`);
-  console.log(`PB1 10%         : ${formatRupiah(trx.tax)}`);
-  console.log(`TOTAL Payment   : ${formatRupiah(trx.total)}`);
-  console.log(`Cash            : ${formatRupiah(trx.pay)}`);
-  console.log(`Change          : ${formatRupiah(trx.change)}`);
+  console.log(" ├────────────────────────────────────────────────────────┤");
   console.log(
-    "\n     Thank you for visiting and order our menu at McDonald's Cibubur\n",
+    ` │ Order Total     :${formatRupiah(trx.subtotal).padStart(37)} │`,
   );
+  console.log(` │ PB1 10%         :${formatRupiah(trx.tax).padStart(37)} │`);
+  console.log(` │ TOTAL Payment   :${formatRupiah(trx.total).padStart(37)} │`);
+  console.log(` │ Cash            :${formatRupiah(trx.pay).padStart(37)} │`);
+  console.log(` │ Change          :${formatRupiah(trx.change).padStart(37)} │`);
+  console.log(" ├────────────────────────────────────────────────────────┤");
+  console.log(" │        Thank you for visiting and ordering our         │");
+  console.log(" │              menu at McDonald's Cibubur                │");
+  console.log(" └────────────────────────────────────────────────────────┘");
 }
