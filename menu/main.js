@@ -64,7 +64,7 @@ const showMenu = (data) => {
 //showMenu is expected as a function and data is an array ex. (menuCategories[index].key)
 const menuSelection = async (data, userAnswer) => {
   let show = true;
-  clearScreen();
+  let yn = true;
 
   while (show) {
     showMenu(data);
@@ -85,14 +85,21 @@ const menuSelection = async (data, userAnswer) => {
         const quan = await verifyUserInput.quantiy(userAnswer);
         if (quan) {
           addToCart(itemSelect, quan);
-          console.log("\nBerhasil ditambahkan ke Keranjang");
-          const cont = (
-            await userAnswer("Do you want add another menu ? (yes/no) : ")
-          )
-            .trim()
-            .toLowerCase();
-          if (cont === "no" || cont === "n") {
-            show = false;
+          console.log("Menu successfully added to cart!");
+          while (yn) {
+            const cont = (
+              await userAnswer("Do you want add another menu ? (yes/no) : ")
+            )
+              .trim()
+              .toLowerCase();
+            if (cont === "yes" || cont === "y") {
+              yn = false;
+            } else if (cont === "no" || cont === "n") {
+              show = false;
+              yn = false;
+            } else if (cont !== "no" || cont !== "n") {
+              console.log("Your input is incorrect (enter only 'yes' or 'no')");
+            }
           }
           clearScreen();
         } else {
