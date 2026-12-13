@@ -47,22 +47,25 @@ const addToCart = (obj, quantity) => {
 const showMenu = (data) => {
   const category = Object.keys(data);
   const items = Object.values(data)[0];
+  console.log(" ┌────────────────────────────────────────────────────────┐");
   console.log(
-    "=============== " +
-    separateCamelCase(category.toString()) +
-    " ===============\n",
+    " │" + separateCamelCase(category.toString()).padStart(34).padEnd(56) + "│",
   );
+  console.log(" ├────────────────────────────────────────────────────────┤");
+
   items.forEach((item, index) => {
-    console.log(index + 1 + ". " + item.name + " :" + formatRupiah(item.price));
+    console.log(
+      ` │ ${(index + 1).toString().padEnd(2)}. ${item.name.padEnd(30)} : ${formatRupiah(item.price).padEnd(17)} │`,
+    );
   });
-  console.log("b. Back");
-  console.log("m. Main Menu");
-  console.log("\n=============================================");
-  // console.log(items)
+  console.log(" │ b. Back".padEnd(58) + "│");
+  console.log(" │ m. Main Menu".padEnd(58) + "│");
+  console.log(" └────────────────────────────────────────────────────────┘");
 };
 
 //showMenu is expected as a function and data is an array ex. (menuCategories[index].key)
 const menuSelection = async (data, userAnswer) => {
+  console.clear();
   let show = true;
 
   while (show) {
@@ -117,8 +120,6 @@ const menuSelection = async (data, userAnswer) => {
   }
 };
 
-
-
 const formatCategoryLabel = (str) => {
   const spaced = str.replace(/([a-z])([A-Z])/g, "$1 $2").trim();
   if (!spaced) return "";
@@ -126,21 +127,27 @@ const formatCategoryLabel = (str) => {
 };
 
 const categories = async (data, userAnswer) => {
+  console.clear();
   let show = true;
 
   while (show) {
     clearScreen();
-    console.log("  ====================== ");
-    console.log(" |         MENU         │");
-    console.log(" |======================|");
+    console.log(" ┌──────────────────────┐  ");
+    console.log(" │         MENU         │");
+    console.log(" ├──────────────────────┤");
     data.forEach((menuData, index) => {
       const [category] = Object.keys(menuData);
-      console.log(`${index + 1}.${formatCategoryLabel(category)}`);
+      console.log(
+        ` │ ${index + 1}. ${formatCategoryLabel(category).padEnd(18)}│ `,
+      );
     });
-    console.log(" │   b. Back          │");
-    console.log("  ====================== \n");
 
-    const answer = (await userAnswer("Choose your category menu: ")).trim().toLowerCase();
+    console.log(" │ b. Back              │");
+    console.log(" └──────────────────────┘ ");
+
+    const answer = (await userAnswer("Choose your category menu: "))
+      .trim()
+      .toLowerCase();
     let result;
     switch (answer) {
       case "1":
