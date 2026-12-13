@@ -6,6 +6,7 @@ import { checkoutScreen } from "./src/screens/checkout.js";
 import { receiptScreen } from "./src/screens/receipt.js";
 import { legacyHistoryScreen } from "./src/screens/bridges.js";
 import exitMenu from "./src/utils/exit.js";
+import { clearScreen } from "./src/utils/display.js";
 
 const screens = {
   main: mainScreen,
@@ -21,6 +22,7 @@ try {
   let next = { screen: "main", data: {}, message: "" };
 
   while (next.screen !== "exit") {
+    clearScreen();
     next = await screens[next.screen]({
       ...next.data,
       message: next.message,
