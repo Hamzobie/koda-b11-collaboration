@@ -12,7 +12,7 @@ export default function displayHistory() {
   console.log("│                     ORDER HISTORY                     │");
   console.log("├───────────────────────────────────────────────────────┤");
   if (historyOrder.length === 0) {
-    console.log("│ No order history yet, Please place your order         │");
+    console.log("│      No order history yet, Please place your order    │");
     console.log("└───────────────────────────────────────────────────────┘");
     return;
   }
