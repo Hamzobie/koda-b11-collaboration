@@ -1,5 +1,5 @@
-import { formatRupiah } from "../utils/currency.js";
-import { historyOrder } from "../data/items.js";
+import { formatRupiah } from "../utils/format.js";
+import { historyOrder } from "../../data/items.js";
 
 export function addHistory(trx) {
   historyOrder.push(trx);

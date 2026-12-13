@@ -1,11 +1,11 @@
+import { select, confirm, input, number } from "@inquirer/prompts";
 import { addHistory } from "./history.js";
-import { categories, clearScreen } from "./main.js";
-import { cartItems } from "../data/items.js";
-import verifyUserInput from "../utils/verification.js";
-import { menuCategories } from "../data/items.js";
-import { formatRupiah } from "../utils/currency.js";
+import { categories } from "./main.js";
+import { cartItems, menuCategories } from "../../data/items.js";
+import { formatRupiah } from "../utils/format.js";
+import { clearScreen } from "../utils/display.js";
 
-export default async function cart(prompt) {
+export default async function cart() {
   if (cartItems.length === 0) {
     console.log(" ┌──────────────────────┐");
     console.log(" │   CART IS EMPTY      │");
@@ -19,51 +19,49 @@ export default async function cart(prompt) {
     console.log(" │  b. Back             │");
     console.log(" └──────────────────────┘");
 
-    const answer = (await prompt("Choose an option: ")).trim().toLowerCase();
+    const answer = await select({
+      message: "Choose an option:",
+      choices: [
+        { name: "Order", value: "order" },
+        { name: "Back", value: "back" },
+      ],
+    });
 
-    if (answer === "b") {
+    if (answer === "back") {
       clearScreen();
       return;
     }
 
-    const selection = verifyUserInput.menuOption(answer, 1, 1);
-
-    if (selection === 1) {
-      await categories(menuCategories, prompt);
-      return;
-    } else {
-      console.log("No option. Enter a valid choice!");
-      await cart(prompt);
-      return;
-    }
-  } else {
-    clearScreen();
-    console.log(" ┌────────────────────────────────────────────────────────┐");
-    console.log(" │                          CART                          │");
-    console.log(" ├────────────────────────────────────────────────────────┤");
-    let totalItem = 0;
-    let totalHarga = 0;
-    for (let i = 0; i < cartItems.length; i++) {
-      const item = cartItems[i];
-      const subTotal = item.menu.price * item.jumlah;
-      totalItem = totalItem + item.jumlah;
-      totalHarga = totalHarga + subTotal;
-
-      console.log(
-        ` │ ${(i + 1).toString().padEnd(2)}. ${item.menu.name.padEnd(32)} ${item.jumlah.toString().padStart(2)} x ${formatRupiah(item.menu.price).padStart(12)} │`,
-      );
-    }
-    const totalItemPcs = `${totalItem} Pcs`;
-    console.log(" ├────────────────────────────────────────────────────────┤");
-    console.log(` │ Total Item : ${totalItemPcs.padStart(41)} │`);
-    console.log(` │ Price      : ${formatRupiah(totalHarga).padStart(41)} │`);
-    console.log(" └────────────────────────────────────────────────────────┘");
+    await categories(menuCategories);
+    return;
   }
 
-  await afterCart(prompt);
+  clearScreen();
+  console.log(" ┌────────────────────────────────────────────────────────┐");
+  console.log(" │                          CART                          │");
+  console.log(" ├────────────────────────────────────────────────────────┤");
+  let totalItem = 0;
+  let totalHarga = 0;
+  for (let i = 0; i < cartItems.length; i++) {
+    const item = cartItems[i];
+    const subTotal = item.menu.price * item.jumlah;
+    totalItem = totalItem + item.jumlah;
+    totalHarga = totalHarga + subTotal;
+
+    console.log(
+      ` │ ${(i + 1).toString().padEnd(2)}. ${item.menu.name.padEnd(32)} ${item.jumlah.toString().padStart(2)} x ${formatRupiah(item.menu.price).padStart(12)} │`,
+    );
+  }
+  const totalItemPcs = `${totalItem} Pcs`;
+  console.log(" ├────────────────────────────────────────────────────────┤");
+  console.log(` │ Total Item : ${totalItemPcs.padStart(42)} │`);
+  console.log(` │ Price      : ${formatRupiah(totalHarga).padStart(41)} │`);
+  console.log(" └────────────────────────────────────────────────────────┘");
+
+  await afterCart();
 }
 
-async function afterCart(prompt) {
+async function afterCart() {
   console.log(" ┌──────────────────────┐");
   console.log(" │         MENU         │");
   console.log(" ├──────────────────────┤");
@@ -72,30 +70,30 @@ async function afterCart(prompt) {
   console.log(" │  b. Back             │");
   console.log(" └──────────────────────┘");
 
-  const answer = (await prompt("Choose an option: ")).trim().toLowerCase();
+  const choice = await select({
+    message: "Choose an option:",
+    choices: [
+      { name: "Checkout", value: "checkout" },
+      { name: "Order again", value: "order" },
+      { name: "Back", value: "back" },
+    ],
+  });
 
-  if (answer === "b") {
+  if (choice === "back") {
     clearScreen();
     return;
   }
 
-  const choice = verifyUserInput.menuOption(answer, 1, 2);
-
-  if (choice === 2) {
-    await categories(menuCategories, prompt);
-    return;
-  } else if (choice === 1) {
-    await checkOut(prompt);
-    await cart(prompt);
-    return;
-  } else {
-    console.log("Invalid option. Please enter a valid choice!");
-    await afterCart(prompt);
+  if (choice === "order") {
+    await categories(menuCategories);
     return;
   }
+
+  await checkOut();
+  await cart();
 }
 
-async function checkOut(prompt) {
+async function checkOut() {
   clearScreen();
   console.log(
     " ┌─────────────────────────────────────────────────────────────────┐",
@@ -132,43 +130,34 @@ async function checkOut(prompt) {
     " └─────────────────────────────────────────────────────────────────┘",
   );
 
-  const confirm = (await prompt("Confirm Payment? (y/n): "))
-    .trim()
-    .toLowerCase();
-  if (!verifyUserInput.yesNo(confirm)) {
-    console.log("\nError: option are not valid. Please enter 'y' or 'n'.\n");
-    await checkOut(prompt);
-    return;
-  }
-
-  if (confirm === "n") {
+  const ok = await confirm({ message: "Confirm Payment?" });
+  if (!ok) {
     console.log("\nCheckout cancelled.\n");
     return;
   }
 
-  let nameCst = "";
-  while (!verifyUserInput.nonEmptyText(nameCst)) {
-    nameCst = (await prompt("Please enter customer name: ")).trim();
-    if (!verifyUserInput.nonEmptyText(nameCst)) {
-      console.log("\nCustomer name cannot be empty!");
-    }
-  }
+  const nameCst = await input({
+    message: "Please enter customer name: ",
+    validate: (value) => {
+      if (!value.trim()) {
+        return "Customer name cannot be empty!";
+      }
+      return true;
+    },
+  });
 
-  const payInput = await prompt("Please enter payment amount: ");
-  const pay = verifyUserInput.payment(payInput, grandTotal);
-
-  if (pay === false) {
-    console.log("\nPayment amount is insufficient or invalid!\n");
-    await checkOut(prompt);
-    return;
-  }
+  const pay = await number({
+    message: "Please enter payment amount: ",
+    min: grandTotal,
+    step: 0.01,
+  });
 
   const change = pay - grandTotal;
   const trx = {
     orderNo: Math.floor(100 + Math.random() * 900),
     code: `MCD  ${Date.now().toString().slice(-6)}`,
     time: new Date().toLocaleString("id-ID"),
-    customer: nameCst,
+    customer: nameCst.trim(),
     items: cartItems.map(({ menu, jumlah }) => ({
       name: menu.name,
       price: menu.price,
