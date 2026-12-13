@@ -1,4 +1,4 @@
-import verifyUserInput from "../utils/verification.js";
+import { input, number, select } from "@inquirer/prompts";
 import { cartItems } from "../../data/items.js";
 import { formatRupiah, separateCamelCase } from "../utils/format.js";
 import { clearScreen } from "../utils/display.js";
@@ -40,17 +40,16 @@ const showMenu = (data) => {
 };
 
 //showMenu is expected as a function and data is an array ex. (menuCategories[index].key)
-const menuSelection = async (data, userAnswer) => {
+const menuSelection = async (data) => {
   console.clear();
   let show = true;
 
   while (show) {
-    let yn = true;
     showMenu(data);
     const [item] = Object.values(data);
-    const answer = (await userAnswer("Pilih menu pilihan anda : "))
-      .trim()
-      .toLowerCase();
+    const answer = (
+      await input({ message: "Pilih menu pilihan anda : " })
+    ).toLowerCase();
 
     if (answer === "b") {
       show = false;
@@ -59,33 +58,31 @@ const menuSelection = async (data, userAnswer) => {
       clearScreen();
       return "main";
     } else {
-      const itemSelect = item[verifyUserInput.menuItem(answer, item.length)];
-      if (itemSelect) {
-        const quan = await verifyUserInput.quantiy(userAnswer);
-        if (quan) {
-          addToCart(itemSelect, quan);
-          console.log("Menu successfully added to cart!");
-          while (yn) {
-            const cont = (
-              await userAnswer("Do you want add another menu ? (y/n) : ")
-            )
-              .trim()
-              .toLowerCase();
-            if (cont === "y") {
-              yn = false;
-            } else if (cont === "n") {
-              show = false;
-              yn = false;
-            } else {
-              console.log("Your input is incorrect (enter only 'y' or 'n')");
-            }
-          }
-          clearScreen();
-        } else {
-          console.log("Jumlah tidak valid");
-          await delay(1000);
-          clearScreen();
+      const itemIndex = Number(answer) - 1;
+      const invalidItem =
+        !Number.isInteger(itemIndex) ||
+        itemIndex < 0 ||
+        itemIndex >= item.length;
+
+      if (!invalidItem) {
+        const quan = await number({
+          message: "How many do you want to order : ",
+          min: 1,
+          step: 1,
+        });
+        addToCart(item[itemIndex], quan);
+        console.log("Menu successfully added to cart!");
+        const cont = await select({
+          message: "Do you want add another menu ?",
+          choices: [
+            { name: "Yes", value: "y" },
+            { name: "No", value: "n" },
+          ],
+        });
+        if (cont === "n") {
+          show = false;
         }
+        clearScreen();
       } else {
         console.log("Invalid option");
         await delay(1000);
@@ -104,7 +101,7 @@ const formatCategoryLabel = (str) => {
   return spaced.charAt(0).toUpperCase() + spaced.slice(1).toLowerCase();
 };
 
-const categories = async (data, userAnswer) => {
+const categories = async (data) => {
   console.clear();
   let show = true;
 
@@ -123,34 +120,34 @@ const categories = async (data, userAnswer) => {
     console.log(" │ b. Back              │");
     console.log(" └──────────────────────┘ ");
 
-    const answer = (await userAnswer("Choose your category menu: "))
-      .trim()
-      .toLowerCase();
+    const answer = (
+      await input({ message: "Choose your category menu: " })
+    ).toLowerCase();
     let result;
     switch (answer) {
       case "1":
-        result = await menuSelection(data[0], userAnswer);
+        result = await menuSelection(data[0]);
         break;
       case "2":
-        result = await menuSelection(data[1], userAnswer);
+        result = await menuSelection(data[1]);
         break;
       case "3":
-        result = await menuSelection(data[2], userAnswer);
+        result = await menuSelection(data[2]);
         break;
       case "4":
-        result = await menuSelection(data[3], userAnswer);
+        result = await menuSelection(data[3]);
         break;
       case "5":
-        result = await menuSelection(data[4], userAnswer);
+        result = await menuSelection(data[4]);
         break;
       case "6":
-        result = await menuSelection(data[5], userAnswer);
+        result = await menuSelection(data[5]);
         break;
       case "7":
-        result = await menuSelection(data[6], userAnswer);
+        result = await menuSelection(data[6]);
         break;
       case "8":
-        result = await menuSelection(data[7], userAnswer);
+        result = await menuSelection(data[7]);
         break;
       case "b":
         show = false;
