@@ -16,14 +16,21 @@ export default function displayHistory() {
     console.log("  └───────────────────┘ ");
 
     if (historyOrder.length === 0) {
-        console.log("  Belum ada histori pesanan");
+        console.log("No order history yet, Please place your order");
         return;
     }
 
     historyOrder.forEach((order, i) => {
+        const totalItems = order.items.reduce(
+            (acc, item) => {
+                return item.amount + acc;
+            },
+            0
+        );
         const items = order.items
             .map(item => `${item.name} (${item.amount})`)
-            .join(", ");
+            .join("\n                   ")
+            .concat(`\n                   Total Item${totalItems > 1 ? "s" : ""} (${totalItems})`);
 
         console.log("\n================================");
         console.log(`Order            : ${i + 1}`);

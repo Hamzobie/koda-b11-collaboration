@@ -13,16 +13,19 @@ export default async function cart(prompt) {
     console.log(" ┌──────────────────────┐");
     console.log(" │         MENU         │");
     console.log(" ├──────────────────────┤");
-    console.log(" │  1. Dashboard        │");
-    console.log(" │  2. Order            │");
+    console.log(" │  1. Order            │");
+    console.log(" │  b. Back             │");
     console.log(" └──────────────────────┘");
 
-    const answer = await prompt("Choose option: ");
-    const selection = verifyUserInput.menuOption(answer, 1, 2);
+    const answer = (await prompt("Choose an option: ")).trim().toLowerCase();
 
-    if (selection === 1) {
+    if (answer === "b") {
       return;
-    } else if (selection === 2) {
+    }
+
+    const selection = verifyUserInput.menuOption(answer, 1, 1);
+
+    if (selection === "1") {
       await categories(menuCategories, prompt);
       return;
     } else {
@@ -56,25 +59,28 @@ async function afterCart(prompt) {
   console.log(" ┌──────────────────────┐");
   console.log(" │         MENU         │");
   console.log(" ├──────────────────────┤");
-  console.log(" │  1. Dashboard        │");
-  console.log(" │  2. Order again      │");
-  console.log(" │  3. Checkout         │");
+  console.log(" │  1. Order again      │");
+  console.log(" │  2. Checkout         │");
+  console.log(" │  b. Back             │");
   console.log(" └──────────────────────┘");
 
-  const answer = await prompt("Pilihan kamu: ");
-  const choice = verifyUserInput.menuOption(answer, 1, 3);
+  const answer = (await prompt("Choose an option: ")).trim().toLowerCase();
+
+  if (answer === "b") {
+    return;
+  }
+
+  const choice = verifyUserInput.menuOption(answer, 1, 2);
 
   if (choice === 1) {
-    return;
-  } else if (choice === 2) {
     await categories(menuCategories, prompt);
     return;
-  } else if (choice === 3) {
+  } else if (choice === 2) {
     await checkOut(prompt);
     await cart(prompt);
     return;
   } else {
-    console.log("Pilihan tidak ada. Masukkan pilihan yg sesuai!");
+    console.log("Invalid option. Please enter a valid choice!");
     await afterCart(prompt);
     return;
   }
@@ -97,38 +103,38 @@ async function checkOut(prompt) {
     );
   });
   console.log("-------------------------------");
-  console.log(`Total Belanja : ${formatRupiah(subTotalOrder)}`);
+  console.log(`Total Order : ${formatRupiah(subTotalOrder)}`);
   console.log(`PB1 (10%)     : ${formatRupiah(tax)}`);
-  console.log(`Total Bayar   : ${formatRupiah(grandTotal)}`);
+  console.log(`Total Payment   : ${formatRupiah(grandTotal)}`);
   console.log("===============================\n");
 
-  const confirm = (await prompt("Konfirmasi pembayaran? (y/n): "))
+  const confirm = (await prompt("Confirm Payment? (y/n): "))
     .trim()
     .toLowerCase();
   if (!verifyUserInput.yesNo(confirm)) {
-    console.log("\nPilihan tidak valid. Ketik 'y' atau 'n'.\n");
+    console.log("\nError: option are not valid. Please enter 'y' or 'n'.\n");
     await checkOut(prompt);
     return;
   }
 
   if (confirm === "n") {
-    console.log("\nCheckout dibatalkan.\n");
+    console.log("\nCheckout cancelled.\n");
     return;
   }
 
   let nameCst = "";
   while (!verifyUserInput.nonEmptyText(nameCst)) {
-    nameCst = (await prompt("Masukkan nama customer: ")).trim();
+    nameCst = (await prompt("Please enter customer name: ")).trim();
     if (!verifyUserInput.nonEmptyText(nameCst)) {
-      console.log("\nNama customer tidak boleh kosong!");
+      console.log("\nCustomer name cannot be empty!");
     }
   }
 
-  const payInput = await prompt("Masukkan uang pembayaran: ");
+  const payInput = await prompt("Please enter payment amount: ");
   const pay = verifyUserInput.payment(payInput, grandTotal);
 
   if (pay === false) {
-    console.log("\nUang tidak cukup atau input tidak valid!\n");
+    console.log("\nPayment amount is insufficient or invalid!\n");
     await checkOut(prompt);
     return;
   }
@@ -174,10 +180,12 @@ function showReceipt(trx) {
   });
 
   console.log("----------------------------------------------");
-  console.log(`Total Belanja   : ${formatRupiah(trx.subtotal)}`);
+  console.log(`Order Total     : ${formatRupiah(trx.subtotal)}`);
   console.log(`PB1 10%         : ${formatRupiah(trx.tax)}`);
-  console.log(`TOTAL BAYAR     : ${formatRupiah(trx.total)}`);
-  console.log(`Tunai           : ${formatRupiah(trx.pay)}`);
-  console.log(`Kembalian       : ${formatRupiah(trx.change)}`);
-  console.log("\n     Terima kasih telah berkunjung ke McDonald's\n");
+  console.log(`TOTAL Payment   : ${formatRupiah(trx.total)}`);
+  console.log(`Cash            : ${formatRupiah(trx.pay)}`);
+  console.log(`Change          : ${formatRupiah(trx.change)}`);
+  console.log(
+    "\n     Thank you for visiting and order our menu at McDonald's Cibubur\n",
+  );
 }
