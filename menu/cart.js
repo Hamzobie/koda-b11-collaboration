@@ -25,7 +25,7 @@ export default async function cart(prompt) {
 
     const selection = verifyUserInput.menuOption(answer, 1, 1);
 
-    if (selection === "1") {
+    if (selection === 1) {
       await categories(menuCategories, prompt);
       return;
     } else {
