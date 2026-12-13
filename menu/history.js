@@ -1,6 +1,5 @@
 import { formatRupiah } from "../utils/currency.js";
 import { historyOrder } from "../data/items.js";
-import { clearScreen } from "./main.js";
 
 export function addHistory(trx) {
   historyOrder.push(trx);
@@ -22,7 +21,7 @@ export default function displayHistory() {
       return item.amount + acc;
     }, 0);
 
-    const items = order.items
+    order.items
       .map((item) => `${item.name} (${item.amount})`)
       .join(" │\n│                 ")
       .concat(
