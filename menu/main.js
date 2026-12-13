@@ -9,7 +9,7 @@ function separateCamelCase(str) {
 
 const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-const clearScreen = () => {
+export const clearScreen = () => {
   console.clear();
   process.stdout.write("\x1b[3J\x1b[2J\x1b[H");
 };
