@@ -1,46 +1,35 @@
-import { select } from "@inquirer/prompts";
-import displayHistory from "./src/screens/history.js";
-import cart from "./src/screens/cart.js";
-import { menuCategories } from "./data/items.js";
+import { mainScreen } from "./src/screens/main.js";
+import { categoryScreen } from "./src/screens/category.js";
+import { itemScreen } from "./src/screens/item.js";
+import { quantityScreen } from "./src/screens/quantity.js";
+import { cartScreen } from "./src/screens/cart.js";
+import { checkoutScreen } from "./src/screens/checkout.js";
+import { receiptScreen } from "./src/screens/receipt.js";
+import { legacyHistoryScreen } from "./src/screens/bridges.js";
 import exitMenu from "./src/utils/exit.js";
-import { categories } from "./src/screens/main.js";
-import { clearScreen } from "./src/utils/display.js";
+
+const screens = {
+  main: mainScreen,
+  category: categoryScreen,
+  item: itemScreen,
+  quantity: quantityScreen,
+  cart: cartScreen,
+  checkout: checkoutScreen,
+  receipt: receiptScreen,
+  history: legacyHistoryScreen,
+};
 
 try {
-  let start = true;
+  let next = { screen: "main", data: {}, message: "" };
 
-  do {
-    const selection = await select({
-      message: "Choose option:",
-      choices: [
-        { name: "Menu List", value: 1 },
-        { name: "Shopping Cart", value: 2 },
-        { name: "Order History", value: 3 },
-        { name: "Exit", value: 4 },
-      ],
+  while (next.screen !== "exit") {
+    next = await screens[next.screen]({
+      ...next.data,
+      message: next.message,
     });
+  }
 
-    switch (selection) {
-      case 1:
-        await categories(menuCategories);
-        break;
-      case 2:
-        clearScreen();
-        await cart();
-        break;
-      case 3:
-        clearScreen();
-        displayHistory();
-        break;
-      case 4:
-        start = false;
-        exitMenu();
-        break;
-      default:
-        console.log("Option is not available!");
-        break;
-    }
-  } while (start);
+  exitMenu();
 } catch (err) {
   // Ctrl+C during any prompt rejects with ExitPromptError
   if (err.name === "ExitPromptError") {

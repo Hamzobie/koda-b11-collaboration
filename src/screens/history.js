@@ -1,22 +1,18 @@
+import { state } from "../state/index.js";
 import { formatRupiah } from "../utils/format.js";
-import { historyOrder } from "../../data/items.js";
-
-export function addHistory(trx) {
-  historyOrder.push(trx);
-}
 
 // Display History
 export default function displayHistory() {
   console.log("┌───────────────────────────────────────────────────────┐");
   console.log("│                     ORDER HISTORY                     │");
   console.log("├───────────────────────────────────────────────────────┤");
-  if (historyOrder.length === 0) {
+  if (state.history.length === 0) {
     console.log("│      No order history yet, Please place your order    │");
     console.log("└───────────────────────────────────────────────────────┘");
     return;
   }
 
-  historyOrder.forEach((order, i) => {
+  state.history.forEach((order, i) => {
     const totalItems = order.items.reduce((acc, item) => {
       return item.amount + acc;
     }, 0);
