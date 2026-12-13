@@ -42,8 +42,8 @@ const showMenu = (data) => {
   const items = Object.values(data)[0];
   console.log(
     "=============== " +
-      separateCamelCase(category.toString()) +
-      " ===============\n",
+    separateCamelCase(category.toString()) +
+    " ===============\n",
   );
   items.forEach((item, index) => {
     console.log(index + 1 + ". " + item.name + " :" + formatRupiah(item.price));
@@ -56,6 +56,7 @@ const showMenu = (data) => {
 //showMenu is expected as a function and data is an array ex. (menuCategories[index].key)
 const menuSelection = async (data, userAnswer) => {
   let show = true;
+  let yn = true;
 
   while (show) {
     showMenu(data);
@@ -71,13 +72,20 @@ const menuSelection = async (data, userAnswer) => {
         if (quan) {
           addToCart(itemSelect, quan);
           console.log("Menu successfully added to cart!");
-          const cont = (
-            await userAnswer("Do you want add another menu ? (yes/no) : ")
-          )
-            .trim()
-            .toLowerCase();
-          if (cont === "no" || cont === "n") {
-            show = false;
+          while (yn) {
+            const cont = (
+              await userAnswer("Do you want add another menu ? (yes/no) : ")
+            )
+              .trim()
+              .toLowerCase();
+            if (cont === "yes" || cont === "y") {
+              yn = false;
+            } else if (cont === "no" || cont === "n") {
+              show = false;
+              yn = false;
+            } else if (cont !== "no" || cont !== "n") {
+              console.log("Your input is incorrect (enter only 'yes' or 'no')");
+            }
           }
         } else {
           console.log("Invalid quantity");
