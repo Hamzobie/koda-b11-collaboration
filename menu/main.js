@@ -39,11 +39,15 @@ const addToCart = (obj, quantity) => {
 const showMenu = (data) => {
   const category = Object.keys(data);
   const items = Object.values(data)[0];
-  console.log(`=============== ${  separateCamelCase(category.toString())  } ===============\n`);
- items.forEach((item, index) => {
-    console.log(`${index + 1  }. ${  item.name  } :${  formatRupiah(item.price)}`);
+  console.log(
+    `=============== ${ 
+      separateCamelCase(category.toString()) 
+      } ===============`,
+  );
+  items.forEach((item, index) => {
+    console.log(`│ ${index + 1  }. ${  item.name  } :${  formatRupiah(item.price)} `);
   });
-  console.log("\n=============================================");
+  console.log("=============================================");
   console.log("Ketik 'keluar' untuk kembali ke main menu\n");
   // console.log(items)
 };
@@ -60,6 +64,7 @@ const menuSelection = async (data, userAnswer) => {
       show = false;
     } else {
       const itemSelect = item[verifyUserInput.menuItem(answer, data.length)];
+
       if (itemSelect) {
         const quan = await verifyUserInput.quantiy(userAnswer);
         if (quan) {
@@ -93,7 +98,7 @@ const categories = async (data, userAnswer) => {
     console.log(" |======================|");
     data.forEach((menuData, index) => {
       const [category] = Object.keys(menuData);
-      console.log(`${index + 1}. ${category}`);
+      console.log(` │ ${index + 1}. ${category.padEnd(15," ")}   │`);
     });
     console.log(" │   0. Keluar          │");
     console.log("  ====================== \n");
