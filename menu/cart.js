@@ -51,8 +51,9 @@ export default async function cart(prompt) {
         ` │ ${(i + 1).toString().padEnd(2)}. ${item.menu.name.padEnd(32)} ${item.jumlah.toString().padStart(2)} x ${formatRupiah(item.menu.price).padStart(12)} │`,
       );
     }
+    const totalItemPcs = `${totalItem} Pcs`
     console.log(" ├────────────────────────────────────────────────────────┤");
-    console.log(` │ Total Item : ${(totalItem + " Pcs").padStart(41)} │`);
+    console.log(` │ Total Item : ${(totalItemPcs).padStart(41)} │`);
     console.log(` │ Price      : ${formatRupiah(totalHarga).padStart(41)} │`);
     console.log(" └────────────────────────────────────────────────────────┘");
   }
@@ -182,10 +183,11 @@ async function checkOut(prompt) {
 }
 
 function showReceipt(trx) {
+  const orderNo = `#${trx.orderNo}`
   console.log(" ┌────────────────────────────────────────────────────────┐");
   console.log(" │                    McDonald's Cibubur                  │");
   console.log(" ├────────────────────────────────────────────────────────┤");
-  console.log(` │ No. Pesanan : ${("#" + trx.orderNo).padEnd(40)} │`);
+  console.log(` │ No. Pesanan : ${(orderNo).padEnd(40)} │`);
   console.log(` │ Kode Struk  : ${String(trx.code).padEnd(40)} │`);
   console.log(` │ Waktu       : ${String(trx.time).padEnd(40)} │`);
   console.log(` │ Pemesan     : ${String(trx.customer).padEnd(40)} │`);
@@ -193,11 +195,12 @@ function showReceipt(trx) {
 
   trx.items.forEach((item, index) => {
     const totalItem = item.price * item.amount;
+    const formattedStr = `${item.amount}x @ ${formatRupiah(item.price)}`
     console.log(
       ` │ ${(index + 1).toString().padStart(2)}. ${item.name.padEnd(50)} │`,
     );
     console.log(
-      ` │     ${(item.amount + "x @ " + formatRupiah(item.price)).padEnd(36)}${formatRupiah(totalItem).padStart(14)} │`,
+      ` │     ${(formattedStr).padEnd(36)}${formatRupiah(totalItem).padStart(14)} │`,
     );
   });
 
