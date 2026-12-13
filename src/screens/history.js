@@ -1,32 +1,22 @@
-import { formatRupiah } from "../utils/currency.js";
-import { historyOrder } from "../data/items.js";
+import { input } from "@inquirer/prompts";
+import { state } from "../state/index.js";
+import { formatRupiah } from "../utils/format.js";
 
-export function addHistory(trx) {
-  historyOrder.push(trx);
-}
-
-// Display History
-export default function displayHistory() {
+function printHistory() {
+  console.log("");
   console.log("┌───────────────────────────────────────────────────────┐");
   console.log("│                     ORDER HISTORY                     │");
   console.log("├───────────────────────────────────────────────────────┤");
-  if (historyOrder.length === 0) {
+  if (state.history.length === 0) {
     console.log("│      No order history yet, Please place your order    │");
     console.log("└───────────────────────────────────────────────────────┘");
     return;
   }
 
-  historyOrder.forEach((order, i) => {
+  state.history.forEach((order, i) => {
     const totalItems = order.items.reduce((acc, item) => {
       return item.amount + acc;
     }, 0);
-
-    order.items
-      .map((item) => `${item.name} (${item.amount})`)
-      .join(" │\n│                 ")
-      .concat(
-        ` │\n│                 Total Item${totalItems > 1 ? "s" : ""} (${totalItems})`,
-      );
 
     const formattedItems = order.items
       .map((item) => `${item.name} (${item.amount})`.padEnd(37))
@@ -46,4 +36,16 @@ export default function displayHistory() {
     console.log(`│ Change        : ${formatRupiah(order.change).padEnd(37)} │`);
     console.log("└───────────────────────────────────────────────────────┘");
   });
+}
+
+export async function historyScreen(data) {
+  if (data.message) {
+    console.log(`\n${data.message}`);
+  }
+
+  printHistory();
+
+  await input({ message: "Press Enter to back to main menu..." });
+
+  return { screen: "main", data: {}, message: "" };
 }
