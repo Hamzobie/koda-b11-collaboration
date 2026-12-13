@@ -50,10 +50,6 @@ const verifyUserInput = {
       return true;
     }
   },
-  yesNo: (input) => {
-    const trimmed = String(input).trim().toLowerCase();
-    return trimmed === "y" || trimmed === "n";
-  },
 
   nonEmptyText: (input) => {
     return String(input).trim().length > 0;
@@ -67,8 +63,9 @@ const verifyUserInput = {
     const amount = Number(trimmed);
     if (Number.isNaN(amount) || amount < grandTotal) {
       return false;
+    } else {
+      return true;
     }
-    return amount;
   },
 };
 

@@ -2,7 +2,7 @@ import readline from "node:readline/promises";
 import verifyUserInput from "./utils/verification.js";
 import displayHistory from "./menu/history.js";
 import cart from "./menu/cart.js";
-import { menuCategories} from "./data/items.js";
+import { menuCategories } from "./data/items.js";
 import exitMenu from "./utils/exit.js";
 import { categories } from "./menu/main.js";
 
@@ -17,7 +17,7 @@ async function prompt(question) {
 }
 
 export function separateWords(str) {
-  const upperChar = str.slice(0, 1).toUpperCase() + str.slice(1)
+  const upperChar = str.slice(0, 1).toUpperCase() + str.slice(1);
   return upperChar.replace(/([a-z])([A-Z])/g, "$1 $2");
 }
 
@@ -39,7 +39,7 @@ do {
 
   switch (selection) {
     case 1:
-      await categories(menuCategories,prompt);
+      await categories(menuCategories, prompt);
       break;
     case 2:
       await cart(prompt);
