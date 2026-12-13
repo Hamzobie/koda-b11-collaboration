@@ -1,6 +1,6 @@
-import verifyUserInput from "../src/utils/verification.js";
-import { cartItems } from "../data/items.js";
-import { formatRupiah } from "../src/utils/currency.js";
+import verifyUserInput from "../utils/verification.js";
+import { cartItems } from "../../data/items.js";
+import { formatRupiah } from "../utils/currency.js";
 
 function separateCamelCase(str) {
   const upperChar = str.slice(0, 1).toUpperCase() + str.slice(1);

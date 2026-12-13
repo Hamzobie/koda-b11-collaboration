@@ -1,10 +1,10 @@
 import readline from "node:readline/promises";
 import verifyUserInput from "./src/utils/verification.js";
-import displayHistory from "./menu/history.js";
-import cart from "./menu/cart.js";
+import displayHistory from "./src/screens/history.js";
+import cart from "./src/screens/cart.js";
 import { menuCategories } from "./data/items.js";
 import exitMenu from "./src/utils/exit.js";
-import { categories, clearScreen } from "./menu/main.js";
+import { categories, clearScreen } from "./src/screens/main.js";
 
 export const rl = readline.createInterface({
   input: process.stdin,
