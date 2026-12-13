@@ -5,8 +5,6 @@ export function addHistory(trx) {
   historyOrder.push(trx);
 }
 
-function genRecieptId(order) {}
-
 // Display History
 export default function displayHistory() {
   console.log("\n  ┌───────────────────┐ ");
