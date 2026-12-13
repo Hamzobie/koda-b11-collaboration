@@ -25,7 +25,7 @@ const verifyUserInput = {
     return inputCode - 1;
   },
   quantiy: async (userAnswer) => {
-    let verify = true;
+    const verify = true;
     while (verify) {
       const input = await userAnswer("How many do you want to order : ");
       const inputCode = Number(input);
@@ -37,7 +37,7 @@ const verifyUserInput = {
       ) {
         console.log("Invalid input!!");
       } else {
-        verify = false;
+        // verify = false;
         return inputCode;
       }
     }
