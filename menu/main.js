@@ -1,21 +1,6 @@
 import verifyUserInput from "../utils/verification.js";
 import { cartItems } from "../data/items.js";
-
-function formatRupiah(num, { withDecimal = false } = {}) {
-  const value = Number(num);
-
-  if (num === null || num === undefined || num === "" || Number.isNaN(value)) {
-    return " Rp.0";
-  }
-
-  const isNegative = value < 0;
-  const formattedNumber = new Intl.NumberFormat("id-ID", {
-    minimumFractionDigits: withDecimal ? 2 : 0,
-    maximumFractionDigits: withDecimal ? 2 : 0,
-  }).format(Math.abs(value));
-
-  return ` ${isNegative ? "-" : ""}Rp.${formattedNumber}`;
-}
+import { formatRupiah } from "../utils/currency.js";
 
 function separateCamelCase(str) {
   const upperChar = str.slice(0, 1).toUpperCase() + str.slice(1);
@@ -122,7 +107,9 @@ const menuSelection = async (data, userAnswer) => {
 
 const formatCategoryLabel = (str) => {
   const spaced = str.replace(/([a-z])([A-Z])/g, "$1 $2").trim();
-  if (!spaced) {return "";}
+  if (!spaced) {
+    return "";
+  }
   return spaced.charAt(0).toUpperCase() + spaced.slice(1).toLowerCase();
 };
 
