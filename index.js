@@ -1,10 +1,11 @@
 import readline from "node:readline/promises";
-import verifyUserInput from "./utils/verification.js";
-import displayHistory from "./menu/history.js";
-import cart from "./menu/cart.js";
+import verifyUserInput from "./src/utils/verification.js";
+import displayHistory from "./src/screens/history.js";
+import cart from "./src/screens/cart.js";
 import { menuCategories } from "./data/items.js";
-import exitMenu from "./utils/exit.js";
-import { categories, clearScreen } from "./menu/main.js";
+import exitMenu from "./src/utils/exit.js";
+import { categories } from "./src/screens/main.js";
+import { clearScreen } from "./src/utils/display.js";
 
 export const rl = readline.createInterface({
   input: process.stdin,
@@ -25,11 +26,6 @@ async function prompt(question) {
     }
     throw err;
   }
-}
-
-export function separateWords(str) {
-  const upperChar = str.slice(0, 1).toUpperCase() + str.slice(1);
-  return upperChar.replace(/([a-z])([A-Z])/g, "$1 $2");
 }
 
 let start = true;

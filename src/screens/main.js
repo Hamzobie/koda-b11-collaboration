@@ -1,18 +1,9 @@
 import verifyUserInput from "../utils/verification.js";
-import { cartItems } from "../data/items.js";
-import { formatRupiah } from "../utils/currency.js";
-
-function separateCamelCase(str) {
-  const upperChar = str.slice(0, 1).toUpperCase() + str.slice(1);
-  return upperChar.replace(/([a-z])([A-Z])/, "$1 $2");
-}
+import { cartItems } from "../../data/items.js";
+import { formatRupiah, separateCamelCase } from "../utils/format.js";
+import { clearScreen } from "../utils/display.js";
 
 const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-
-export const clearScreen = () => {
-  console.clear();
-  process.stdout.write("\x1b[3J\x1b[2J\x1b[H");
-};
 
 const addToCart = (obj, quantity) => {
   const exist = cartItems.find((item) => item.menu.name === obj.name);

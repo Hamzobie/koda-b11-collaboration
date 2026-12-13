@@ -1,9 +1,10 @@
 import { addHistory } from "./history.js";
-import { categories, clearScreen } from "./main.js";
-import { cartItems } from "../data/items.js";
+import { categories } from "./main.js";
+import { cartItems } from "../../data/items.js";
 import verifyUserInput from "../utils/verification.js";
-import { menuCategories } from "../data/items.js";
-import { formatRupiah } from "../utils/currency.js";
+import { menuCategories } from "../../data/items.js";
+import { formatRupiah } from "../utils/format.js";
+import { clearScreen } from "../utils/display.js";
 
 export default async function cart(prompt) {
   if (cartItems.length === 0) {
