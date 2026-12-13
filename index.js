@@ -4,7 +4,7 @@ import displayHistory from "./menu/history.js";
 import cart from "./menu/cart.js";
 import { menuCategories } from "./data/items.js";
 import exitMenu from "./utils/exit.js";
-import { categories } from "./menu/main.js";
+import { categories, clearScreen } from "./menu/main.js";
 
 export const rl = readline.createInterface({
   input: process.stdin,
@@ -53,9 +53,11 @@ do {
       await categories(menuCategories, prompt);
       break;
     case 2:
+      clearScreen();
       await cart(prompt);
       break;
     case 3:
+      clearScreen();
       displayHistory();
       break;
     case 4:
