@@ -65,8 +65,8 @@ async function afterCart(prompt) {
   console.log(" ┌──────────────────────┐");
   console.log(" │         MENU         │");
   console.log(" ├──────────────────────┤");
-  console.log(" │  1. Order again      │");
-  console.log(" │  2. Checkout         │");
+  console.log(" │  1. Checkout         │");
+  console.log(" │  2. Order again      │");
   console.log(" │  b. Back             │");
   console.log(" └──────────────────────┘");
 
@@ -78,10 +78,10 @@ async function afterCart(prompt) {
 
   const choice = verifyUserInput.menuOption(answer, 1, 2);
 
-  if (choice === 1) {
+  if (choice === 2) {
     await categories(menuCategories, prompt);
     return;
-  } else if (choice === 2) {
+  } else if (choice === 1) {
     await checkOut(prompt);
     await cart(prompt);
     return;
