@@ -122,7 +122,9 @@ const menuSelection = async (data, userAnswer) => {
 
 const formatCategoryLabel = (str) => {
   const spaced = str.replace(/([a-z])([A-Z])/g, "$1 $2").trim();
-  if (!spaced) {return "";}
+  if (!spaced) {
+    return "";
+  }
   return spaced.charAt(0).toUpperCase() + spaced.slice(1).toLowerCase();
 };
 
