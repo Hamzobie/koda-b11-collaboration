@@ -11,9 +11,20 @@ export const rl = readline.createInterface({
   output: process.stdout,
 });
 
+rl.on("SIGINT", () => {
+  exitMenu();
+});
+
 async function prompt(question) {
-  const res = await rl.question(question);
-  return res.trim();
+  try {
+    const res = await rl.question(question);
+    return res.trim();
+  } catch (err) {
+    if (err.name === "AbortError") {
+      exitMenu();
+    }
+    throw err;
+  }
 }
 
 export function separateWords(str) {
