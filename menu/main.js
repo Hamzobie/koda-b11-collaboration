@@ -49,7 +49,7 @@ const showMenu = (data) => {
   const items = Object.values(data)[0];
   console.log(" ┌────────────────────────────────────────────────────────┐");
   console.log(
-    " │" + separateCamelCase(category.toString()).padStart(34).padEnd(56) + "│",
+    ` │${separateCamelCase(category.toString()).padStart(34).padEnd(56)}│`,
   );
   console.log(" ├────────────────────────────────────────────────────────┤");
 
@@ -58,8 +58,8 @@ const showMenu = (data) => {
       ` │ ${(index + 1).toString().padEnd(2)}. ${item.name.padEnd(30)} : ${formatRupiah(item.price).padEnd(17)} │`,
     );
   });
-  console.log(" │ b. Back".padEnd(58) + "│");
-  console.log(" │ m. Main Menu".padEnd(58) + "│");
+  console.log(`${" │ b . Back".padEnd(58)}│`);
+  console.log(`${" │ m . Main Menu".padEnd(58)}│`);
   console.log(" └────────────────────────────────────────────────────────┘");
 };
 
