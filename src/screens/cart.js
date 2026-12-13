@@ -2,7 +2,7 @@ import { select, confirm, input, number } from "@inquirer/prompts";
 import { state } from "../state/index.js";
 import { clearCart } from "../state/cart.js";
 import { addHistory } from "../state/history.js";
-import { categories } from "./main.js";
+import { categories } from "./legacy.js";
 import { formatRupiah } from "../utils/format.js";
 import { clearScreen } from "../utils/display.js";
 

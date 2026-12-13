@@ -1,46 +1,29 @@
-import { select } from "@inquirer/prompts";
-import displayHistory from "./src/screens/history.js";
-import cart from "./src/screens/cart.js";
-import { state } from "./src/state/index.js";
+import { mainScreen } from "./src/screens/main.js";
+import {
+  legacyCategoryScreen,
+  legacyCartScreen,
+  legacyHistoryScreen,
+} from "./src/screens/bridges.js";
 import exitMenu from "./src/utils/exit.js";
-import { categories } from "./src/screens/main.js";
-import { clearScreen } from "./src/utils/display.js";
+
+const screens = {
+  main: mainScreen,
+  category: legacyCategoryScreen,
+  cart: legacyCartScreen,
+  history: legacyHistoryScreen,
+};
 
 try {
-  let start = true;
+  let next = { screen: "main", data: {}, message: "" };
 
-  do {
-    const selection = await select({
-      message: "Choose option:",
-      choices: [
-        { name: "Menu List", value: 1 },
-        { name: "Shopping Cart", value: 2 },
-        { name: "Order History", value: 3 },
-        { name: "Exit", value: 4 },
-      ],
+  while (next.screen !== "exit") {
+    next = await screens[next.screen]({
+      ...next.data,
+      message: next.message,
     });
+  }
 
-    switch (selection) {
-      case 1:
-        await categories(state.menu);
-        break;
-      case 2:
-        clearScreen();
-        await cart();
-        break;
-      case 3:
-        clearScreen();
-        displayHistory();
-        break;
-      case 4:
-        start = false;
-        exitMenu();
-        break;
-      default:
-        console.log("Option is not available!");
-        break;
-    }
-  } while (start);
+  exitMenu();
 } catch (err) {
   // Ctrl+C during any prompt rejects with ExitPromptError
   if (err.name === "ExitPromptError") {
