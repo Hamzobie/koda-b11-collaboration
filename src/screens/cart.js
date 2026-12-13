@@ -1,12 +1,13 @@
 import { select, confirm, input, number } from "@inquirer/prompts";
-import { addHistory } from "./history.js";
+import { state } from "../state/index.js";
+import { clearCart } from "../state/cart.js";
+import { addHistory } from "../state/history.js";
 import { categories } from "./main.js";
-import { cartItems, menuCategories } from "../../data/items.js";
 import { formatRupiah } from "../utils/format.js";
 import { clearScreen } from "../utils/display.js";
 
 export default async function cart() {
-  if (cartItems.length === 0) {
+  if (state.cart.length === 0) {
     console.log(" ┌──────────────────────┐");
     console.log(" │   CART IS EMPTY      │");
     console.log(" └──────────────────────┘");
@@ -32,7 +33,7 @@ export default async function cart() {
       return;
     }
 
-    await categories(menuCategories);
+    await categories(state.menu);
     return;
   }
 
@@ -42,8 +43,8 @@ export default async function cart() {
   console.log(" ├────────────────────────────────────────────────────────┤");
   let totalItem = 0;
   let totalHarga = 0;
-  for (let i = 0; i < cartItems.length; i++) {
-    const item = cartItems[i];
+  for (let i = 0; i < state.cart.length; i++) {
+    const item = state.cart[i];
     const subTotal = item.menu.price * item.jumlah;
     totalItem = totalItem + item.jumlah;
     totalHarga = totalHarga + subTotal;
@@ -85,7 +86,7 @@ async function afterCart() {
   }
 
   if (choice === "order") {
-    await categories(menuCategories);
+    await categories(state.menu);
     return;
   }
 
@@ -106,14 +107,14 @@ async function checkOut() {
   );
 
   const rateTax = 0.1;
-  const subTotalOrder = cartItems.reduce(
+  const subTotalOrder = state.cart.reduce(
     (total, item) => total + item.subtotal,
     0,
   );
   const tax = Math.round(subTotalOrder * rateTax);
   const grandTotal = subTotalOrder + tax;
 
-  cartItems.forEach(({ menu, jumlah, subtotal }, index) => {
+  state.cart.forEach(({ menu, jumlah, subtotal }, index) => {
     console.log(
       ` │ ${(index + 1).toString().padEnd(1)}. ${menu.name.padEnd(30)} (${jumlah.toString().padStart(2)} x ${formatRupiah(menu.price).padStart(9)}) = ${formatRupiah(subtotal).padStart(10)} │`,
     );
@@ -158,7 +159,7 @@ async function checkOut() {
     code: `MCD  ${Date.now().toString().slice(-6)}`,
     time: new Date().toLocaleString("id-ID"),
     customer: nameCst.trim(),
-    items: cartItems.map(({ menu, jumlah }) => ({
+    items: state.cart.map(({ menu, jumlah }) => ({
       name: menu.name,
       price: menu.price,
       amount: jumlah,
@@ -172,7 +173,7 @@ async function checkOut() {
 
   showReceipt(trx);
   addHistory(trx);
-  cartItems.length = 0;
+  clearCart();
 }
 
 function showReceipt(trx) {

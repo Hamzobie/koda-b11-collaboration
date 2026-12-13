@@ -1,7 +1,7 @@
 import { select } from "@inquirer/prompts";
 import displayHistory from "./src/screens/history.js";
 import cart from "./src/screens/cart.js";
-import { menuCategories } from "./data/items.js";
+import { state } from "./src/state/index.js";
 import exitMenu from "./src/utils/exit.js";
 import { categories } from "./src/screens/main.js";
 import { clearScreen } from "./src/utils/display.js";
@@ -22,7 +22,7 @@ try {
 
     switch (selection) {
       case 1:
-        await categories(menuCategories);
+        await categories(state.menu);
         break;
       case 2:
         clearScreen();

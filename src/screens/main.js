@@ -1,24 +1,10 @@
 import { input, number, select } from "@inquirer/prompts";
-import { cartItems } from "../../data/items.js";
+import { state } from "../state/index.js";
+import { addItem } from "../state/cart.js";
 import { formatRupiah, separateCamelCase } from "../utils/format.js";
 import { clearScreen } from "../utils/display.js";
 
 const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-
-const addToCart = (obj, quantity) => {
-  const exist = cartItems.find((item) => item.menu.name === obj.name);
-  if (exist) {
-    const idxCart = cartItems.findIndex((item) => item.menu.name === obj.name);
-    cartItems[idxCart].jumlah += quantity;
-    cartItems[idxCart].subtotal = cartItems[idxCart].jumlah * obj.price;
-  } else {
-    const newObj = {};
-    newObj.menu = obj;
-    newObj.jumlah = quantity;
-    newObj.subtotal = obj.price * quantity;
-    cartItems.push(newObj);
-  }
-};
 
 const showMenu = (data) => {
   const category = Object.keys(data);
@@ -39,7 +25,7 @@ const showMenu = (data) => {
   console.log(" └────────────────────────────────────────────────────────┘");
 };
 
-//showMenu is expected as a function and data is an array ex. (menuCategories[index].key)
+// data is one category object, ex. state.menu[index]
 const menuSelection = async (data) => {
   console.clear();
   let show = true;
@@ -70,7 +56,7 @@ const menuSelection = async (data) => {
           min: 1,
           step: 1,
         });
-        addToCart(item[itemIndex], quan);
+        addItem(item[itemIndex], quan);
         console.log("Menu successfully added to cart!");
         const cont = await select({
           message: "Do you want add another menu ?",
