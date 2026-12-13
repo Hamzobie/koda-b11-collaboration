@@ -2,7 +2,7 @@ import { confirm, input, number } from "@inquirer/prompts";
 import { state } from "../state/index.js";
 import { clearCart } from "../state/cart.js";
 import { addHistory } from "../state/history.js";
-import { formatRupiah } from "../utils/format.js";
+import { formatRupiah, dateTimeFormat } from "../utils/format.js";
 
 function printCheckout(subTotalOrder, tax, grandTotal) {
   console.log("");
@@ -78,7 +78,8 @@ export async function checkoutScreen(data) {
   const trx = {
     orderNo: Math.floor(100 + Math.random() * 900),
     code: `MCD  ${Date.now().toString().slice(-6)}`,
-    time: new Date().toLocaleString("id-ID"),
+    // time: new Date().toLocaleString("id-ID"),
+    time: dateTimeFormat(new Date()),
     customer: customerName.trim(),
     items: state.cart.map(({ menu, jumlah }) => ({
       name: menu.name,
