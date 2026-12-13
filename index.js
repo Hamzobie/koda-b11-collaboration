@@ -4,7 +4,7 @@ import { itemScreen } from "./src/screens/item.js";
 import { cartScreen } from "./src/screens/cart.js";
 import { checkoutScreen } from "./src/screens/checkout.js";
 import { receiptScreen } from "./src/screens/receipt.js";
-import { legacyHistoryScreen } from "./src/screens/bridges.js";
+import { historyScreen } from "./src/screens/history.js";
 import exitMenu from "./src/utils/exit.js";
 import { clearScreen } from "./src/utils/display.js";
 
@@ -15,7 +15,7 @@ const screens = {
   cart: cartScreen,
   checkout: checkoutScreen,
   receipt: receiptScreen,
-  history: legacyHistoryScreen,
+  history: historyScreen,
 };
 
 try {
