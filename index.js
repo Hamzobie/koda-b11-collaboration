@@ -1,6 +1,8 @@
 import { mainScreen } from "./src/screens/main.js";
+import { categoryScreen } from "./src/screens/category.js";
+import { itemScreen } from "./src/screens/item.js";
+import { quantityScreen } from "./src/screens/quantity.js";
 import {
-  legacyCategoryScreen,
   legacyCartScreen,
   legacyHistoryScreen,
 } from "./src/screens/bridges.js";
@@ -8,7 +10,9 @@ import exitMenu from "./src/utils/exit.js";
 
 const screens = {
   main: mainScreen,
-  category: legacyCategoryScreen,
+  category: categoryScreen,
+  item: itemScreen,
+  quantity: quantityScreen,
   cart: legacyCartScreen,
   history: legacyHistoryScreen,
 };
