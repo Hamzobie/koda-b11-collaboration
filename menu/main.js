@@ -1,5 +1,5 @@
 import verifyUserInput from "../utils/verification.js";
-import { cartItems, menuCategories } from "../data/items.js";
+import { cartItems } from "../data/items.js";
 
 function formatRupiah(num, { withDecimal = false } = {}) {
   const value = Number(num);
@@ -18,7 +18,7 @@ function formatRupiah(num, { withDecimal = false } = {}) {
 }
 
 function separateCamelCase(str) {
-  let upperChar = str.slice(0, 1).toUpperCase() + str.slice(1);
+  const upperChar = str.slice(0, 1).toUpperCase() + str.slice(1);
   return upperChar.replace(/([a-z])([A-Z])/, "$1 $2");
 }
 
@@ -64,9 +64,9 @@ const showMenu = (data) => {
 //showMenu is expected as a function and data is an array ex. (menuCategories[index].key)
 const menuSelection = async (data, userAnswer) => {
   let show = true;
-  let yn = true;
 
   while (show) {
+    let yn = true;
     showMenu(data);
     const [item] = Object.values(data);
     const answer = (await userAnswer("Pilih menu pilihan anda : "))
@@ -88,17 +88,17 @@ const menuSelection = async (data, userAnswer) => {
           console.log("Menu successfully added to cart!");
           while (yn) {
             const cont = (
-              await userAnswer("Do you want add another menu ? (yes/no) : ")
+              await userAnswer("Do you want add another menu ? (y/n) : ")
             )
               .trim()
               .toLowerCase();
-            if (cont === "yes" || cont === "y") {
+            if (cont === "y") {
               yn = false;
-            } else if (cont === "no" || cont === "n") {
+            } else if (cont === "n") {
               show = false;
               yn = false;
-            } else if (cont !== "no" || cont !== "n") {
-              console.log("Your input is incorrect (enter only 'yes' or 'no')");
+            } else if (cont !== "y" || cont !== "n") {
+              console.log("Your input is incorrect (enter only 'y' or 'n')");
             }
           }
           clearScreen();
