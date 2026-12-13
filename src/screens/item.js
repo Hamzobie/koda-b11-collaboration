@@ -8,7 +8,6 @@ export async function itemScreen(data) {
   const [categoryName] = Object.keys(category);
   const items = Object.values(category)[0];
 
-  console.clear();
   console.log(" ┌────────────────────────────────────────────────────────┐");
   console.log(` │${separateCamelCase(categoryName).padStart(34).padEnd(56)}│`);
   console.log(" ├────────────────────────────────────────────────────────┤");
