@@ -1,9 +1,7 @@
 import { state } from "./index.js";
 
 export function addItem(item, quantity, note) {
-  const exist = state.cart.find(
-    (cartItem) => cartItem.menu.name === item.name,
-  );
+  const exist = state.cart.find((cartItem) => cartItem.menu.name === item.name);
   if (exist) {
     exist.jumlah += quantity;
     exist.subtotal = exist.jumlah * item.price;
@@ -22,5 +20,5 @@ export function addItem(item, quantity, note) {
 }
 
 export function clearCart() {
-  state.cart.length = 0;
+  state.cart = [];
 }
