@@ -18,10 +18,14 @@ function printCart() {
     console.log(
       ` │ ${(i + 1).toString().padEnd(2)}. ${item.menu.name.padEnd(32)} ${item.jumlah.toString().padStart(2)} x ${formatRupiah(item.menu.price).padStart(12)} │`,
     );
+
+    if (item.note) {
+      console.log(` │ Note: ${item.note.padEnd(48)} │`);
+    }
   }
   const totalItemPcs = `${totalItem} Pcs`;
   console.log(" ├────────────────────────────────────────────────────────┤");
-  console.log(` │ Total Item : ${totalItemPcs.padStart(42)} │`);
+  console.log(` │ Total Item : ${totalItemPcs.padStart(42)}│`);
   console.log(` │ Price      : ${formatRupiah(totalHarga).padStart(41)} │`);
   console.log(" └────────────────────────────────────────────────────────┘");
 }
