@@ -7,8 +7,8 @@ import { cartBanner } from "../state/shared.js";
 
 const mcdCibuburCoords = {
   name: "McDonald's Cibubur",
-  latitude: -6.3736,
-  longitude: 106.8984,
+  latitude: -6.370295765814192,
+  longitude: 106.89692481714827,
 };
 
 const coldWeatherMenus = [
