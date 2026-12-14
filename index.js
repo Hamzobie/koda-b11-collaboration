@@ -7,6 +7,8 @@ import { receiptScreen } from "./src/screens/receipt.js";
 import { historyScreen } from "./src/screens/history.js";
 import exitMenu from "./src/utils/exit.js";
 import { clearScreen } from "./src/utils/display.js";
+import fetchMenuCategories from "./src/state/menu.js";
+import { state } from "./src/state/index.js";
 
 const screens = {
   main: mainScreen,
@@ -19,6 +21,7 @@ const screens = {
 };
 
 try {
+  state.menu = await fetchMenuCategories();
   let next = { screen: "main", data: {}, message: "" };
 
   while (next.screen !== "exit") {

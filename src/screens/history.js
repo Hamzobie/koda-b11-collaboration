@@ -1,8 +1,10 @@
 import { input } from "@inquirer/prompts";
 import { state } from "../state/index.js";
 import { formatRupiah } from "../utils/format.js";
+import { displayBanner } from "../utils/display.js";
 
 function printHistory() {
+  displayBanner();
   console.log("");
   console.log("┌───────────────────────────────────────────────────────┐");
   console.log("│                     ORDER HISTORY                     │");
