@@ -32,8 +32,6 @@ export async function checkoutScreen(data) {
     initialTotals.grandTotal
   );
 
-  // Promo is optional and asked before confirming, so the customer
-  // sees the final amount they are about to pay.
   const promoCode = await input({
     message: "Enter promo code (press Enter to skip): ",
     validate: (value) => {
