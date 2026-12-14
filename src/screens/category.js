@@ -2,10 +2,12 @@ import { select, Separator } from "@inquirer/prompts";
 import { state } from "../state/index.js";
 import { formatCategoryLabel } from "../state/category.js";
 import { displayBanner } from "../utils/display.js";
+import { cartBanner } from "../state/shared.js";
 
 export async function categoryScreen() {
   console.clear();
   displayBanner();
+  cartBanner();
   const choices = state.menu.map((menuData, index) => {
     const [category] = Object.keys(menuData);
     return {

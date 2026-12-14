@@ -1,5 +1,8 @@
 import { state } from "./index.js";
+import { cartBanner } from "./shared.js";
 
+
+cartBanner()
 export function addItem(item, quantity, note) {
   const exist = state.cart.find(
     (cartItem) => cartItem.menu.name === item.name,
