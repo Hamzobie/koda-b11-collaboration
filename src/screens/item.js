@@ -1,7 +1,8 @@
 import { select, number, input, Separator } from "@inquirer/prompts";
 import { state } from "../state/index.js";
 import { addItem } from "../state/cart.js";
-import { separateCamelCase, formatRupiah } from "../utils/format.js";
+import { formatRupiah } from "../utils/format.js";
+import { separateCamelCase } from "../state/item.js";
 
 export async function itemScreen(data) {
   const category = state.menu[data.categoryIndex];
