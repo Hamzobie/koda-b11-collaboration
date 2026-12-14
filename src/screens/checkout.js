@@ -3,8 +3,10 @@ import { state } from "../state/index.js";
 import { clearCart } from "../state/cart.js";
 import { addHistory } from "../state/history.js";
 import { formatRupiah, dateTimeFormat } from "../utils/format.js";
+import { displayBanner } from "../utils/display.js";
 
 function printCheckout(subTotalOrder, tax, grandTotal) {
+  displayBanner();
   console.log("");
   console.log(
     " ┌─────────────────────────────────────────────────────────────────┐",

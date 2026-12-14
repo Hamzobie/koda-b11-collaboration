@@ -1,11 +1,8 @@
 import { select } from "@inquirer/prompts";
+import { displayBanner } from "../utils/display.js";
 
 export async function mainScreen() {
-  console.log("");
-  console.log(" ┌──────────────────────┐");
-  console.log(" │         MENU         │");
-  console.log(" └──────────────────────┘");
-
+  displayBanner();
   const selection = await select({
     message: "Choose option:",
     choices: [

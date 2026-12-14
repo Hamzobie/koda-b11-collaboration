@@ -1,13 +1,11 @@
 import { select, Separator } from "@inquirer/prompts";
 import { state } from "../state/index.js";
 import { formatCategoryLabel } from "../state/category.js";
+import { displayBanner } from "../utils/display.js";
 
 export async function categoryScreen() {
   console.clear();
-  // console.log(" ┌──────────────────────┐  ");
-  // console.log(" │         MENU         │");
-  // console.log(" └──────────────────────┘ ");
-
+  displayBanner();
   const choices = state.menu.map((menuData, index) => {
     const [category] = Object.keys(menuData);
     return {
