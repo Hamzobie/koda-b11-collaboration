@@ -32,3 +32,12 @@ export function printCheckout(subTotalOrder, tax, grandTotal) {
     " └─────────────────────────────────────────────────────────────────┘",
   );
 }
+
+export function printPromoDiscount(promo, discount, tax, grandTotal) {
+  console.log("");
+  console.log(
+    ` [+] Promo ${promo.code} applied: ${promo.description} (-${formatRupiah(discount)})`
+  );
+  console.log(`     PB1 (10%)     : ${formatRupiah(tax)}`);
+  console.log(`     Total Payment : ${formatRupiah(grandTotal)}`);
+}

@@ -2,8 +2,9 @@ import { confirm, input, number } from "@inquirer/prompts";
 import { state } from "../state/index.js";
 import { clearCart } from "../state/cart.js";
 import { addHistory } from "../state/history.js";
+import { findPromo } from "../state/promo.js";
 import { dateTimeFormat } from "../utils/format.js";
-import { printCheckout } from "../state/checkout.js";
+import { printCheckout, printPromoDiscount } from "../state/checkout.js";
 
 export async function checkoutScreen(data) {
   if (data.message) {
@@ -15,10 +16,8 @@ export async function checkoutScreen(data) {
     (total, item) => total + item.subtotal,
     0
   );
-  const tax = Math.round(subTotalOrder * rateTax);
-  const grandTotal = subTotalOrder + tax;
 
-  printCheckout(subTotalOrder, tax, grandTotal);
+  printCheckout(subTotalOrder, Math.round(subTotalOrder * rateTax), subTotalOrder + Math.round(subTotalOrder * rateTax));
 
   const ok = await confirm({ message: "Confirm Payment?" });
   if (!ok) {
@@ -43,6 +42,28 @@ export async function checkoutScreen(data) {
     return { screen: "checkout", data: {}, message: "" };
   }
 
+  const promoCode = await input({
+    message: "Enter promo code (press Enter to skip): ",
+    validate: (value) => {
+      if (!value.trim() || findPromo(value)) {
+        return true;
+      }
+      return "Promo code is not valid.";
+    }
+  });
+  const promo = findPromo(promoCode);
+
+  const discount = promo
+    ? Math.round((subTotalOrder * promo.percent) / 100)
+    : 0;
+  const taxBase = subTotalOrder - discount;
+  const tax = Math.round(taxBase * rateTax);
+  const grandTotal = taxBase + tax;
+
+  if (promo) {
+    printPromoDiscount(promo, discount, tax, grandTotal);
+  }
+
   const pay = await number({
     message: "Please enter payment amount: ",
     min: grandTotal,
@@ -62,6 +83,8 @@ export async function checkoutScreen(data) {
       amount: jumlah
     })),
     subtotal: subTotalOrder,
+    discount,
+    promo: promo ? promo.code : null,
     tax,
     total: grandTotal,
     pay,
