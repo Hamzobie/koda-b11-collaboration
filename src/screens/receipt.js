@@ -1,3 +1,5 @@
+import { mkdir, writeFile } from "node:fs/promises";
+import path from "node:path";
 import { input } from "@inquirer/prompts";
 import { state } from "../state/index.js";
 import { formatRupiah } from "../utils/format.js";
@@ -44,6 +46,9 @@ export async function receiptScreen(data) {
 
   printReceipt(trx);
 
+  const savedPath = await exportReceiptToTxt(trx);
+  console.log(`\n[✓] Receipt saved to: ${savedPath}`);
+
   await input({
     message: "Press Enter to continue...",
   });
@@ -53,4 +58,56 @@ export async function receiptScreen(data) {
     data: {},
     message: "Payment successful.",
   };
+}
+
+async function exportReceiptToTxt(trx) {
+  const orderNo = `#${trx.orderNo}`;
+  const cleanCode = String(trx.code).replace(/\s+/g, "-");
+  const totalQty = trx.items.reduce((sum, item) => sum + item.amount, 0);
+
+  const lines = [
+    "====================================================",
+    "                 McDONALD'S CIBUBUR                 ",
+    "====================================================",
+    `Order No.    : ${orderNo}`,
+    `Receipt Code : ${cleanCode}`,
+    `Date & Time  : ${trx.time}`,
+    `Customer     : ${trx.customer}`,
+    "----------------------------------------------------",
+    "ORDER ITEMS                                 SUBTOTAL",
+    "----------------------------------------------------",
+  ];
+
+  trx.items.forEach((item, index) => {
+    const subtotal = formatRupiah(item.price * item.amount);
+    const detail = `   ${item.amount} x ${formatRupiah(item.price)}`;
+    lines.push(`${index + 1}. ${item.name}`);
+    lines.push(`${detail.padEnd(36)}${subtotal.padStart(16)}`);
+  });
+
+  lines.push(
+    "----------------------------------------------------",
+    `Subtotal (${totalQty} ${totalQty > 1 ? "Items" : "Item"})`.padEnd(36) +
+      formatRupiah(trx.subtotal).padStart(16),
+    `${"Tax / PB1 (10%)".padEnd(36)}${formatRupiah(trx.tax).padStart(16)}`,
+    "====================================================",
+    `${"TOTAL PAYMENT".padEnd(36)}${formatRupiah(trx.total).padStart(16)}`,
+    `${"Cash".padEnd(36)}${formatRupiah(trx.pay).padStart(16)}`,
+    `${"Change".padEnd(36)}${formatRupiah(trx.change).padStart(16)}`,
+    "====================================================",
+    "    Thank you for visiting and ordering with us!    ",
+    "    Please keep this receipt as proof of payment    ",
+    "====================================================",
+  );
+
+  const folderName = "receipts";
+  await mkdir(folderName, { recursive: true });
+
+  const filePath = path.join(
+    folderName,
+    `receipt-${trx.orderNo}-${cleanCode}.txt`,
+  );
+  await writeFile(filePath, `${lines.join("\n")}\n`, "utf8");
+
+  return filePath;
 }
