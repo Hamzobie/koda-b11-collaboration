@@ -1,7 +1,5 @@
-import menuCategories from "./menu.js";
-
 export const state = {
-  menu: menuCategories,
+  menu: [],
   cart: [],
   history: [],
 };
