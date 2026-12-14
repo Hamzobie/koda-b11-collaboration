@@ -1,8 +1,10 @@
 import { select, Separator } from "@inquirer/prompts";
 import { state } from "../state/index.js";
 import { formatRupiah } from "../utils/format.js";
+import { displayBanner } from "../utils/display.js";
 
 function printCart() {
+  displayBanner();
   console.log("");
   console.log(" ┌────────────────────────────────────────────────────────┐");
   console.log(" │                          CART                          │");
@@ -25,7 +27,7 @@ function printCart() {
   }
   const totalItemPcs = `${totalItem} Pcs`;
   console.log(" ├────────────────────────────────────────────────────────┤");
-  console.log(` │ Total Item : ${totalItemPcs.padStart(42)}│`);
+  console.log(` │ Total Item : ${totalItemPcs.padStart(41)} │`);
   console.log(` │ Price      : ${formatRupiah(totalHarga).padStart(41)} │`);
   console.log(" └────────────────────────────────────────────────────────┘");
 }
@@ -37,9 +39,9 @@ export async function cartScreen(data) {
 
   if (state.cart.length === 0) {
     console.log("");
-    console.log(" ┌──────────────────────┐");
-    console.log(" │   CART IS EMPTY      │");
-    console.log(" └──────────────────────┘");
+    console.log(" ┌─────────────────────┐");
+    console.log(" │    CART IS EMPTY    │");
+    console.log(" └─────────────────────┘");
 
     const answer = await select({
       message: "Choose an option:",

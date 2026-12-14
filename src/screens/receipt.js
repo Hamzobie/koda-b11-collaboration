@@ -3,8 +3,10 @@ import path from "node:path";
 import { input } from "@inquirer/prompts";
 import { state } from "../state/index.js";
 import { formatRupiah } from "../utils/format.js";
+import { displayBanner } from "../utils/display.js";
 
 function printReceipt(trx) {
+  displayBanner();
   console.log("");
   const orderNo = `#${trx.orderNo}`;
   console.log(" ┌────────────────────────────────────────────────────────┐");

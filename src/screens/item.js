@@ -3,15 +3,14 @@ import { state } from "../state/index.js";
 import { addItem } from "../state/cart.js";
 import { formatRupiah } from "../utils/format.js";
 import { separateCamelCase } from "../state/item.js";
+import { displayBanner } from "../utils/display.js";
 
 export async function itemScreen(data) {
   const category = state.menu[data.categoryIndex];
   const [categoryName] = Object.keys(category);
   const items = Object.values(category)[0];
 
-  // console.log(" ┌────────────────────────────────────────────────────────┐");
-  // console.log(` │${separateCamelCase(categoryName).padStart(34).padEnd(56)}│`);
-  // console.log(" └────────────────────────────────────────────────────────┘");
+  displayBanner();
 
   if (data.message) {
     console.log(`\n${data.message}`);
