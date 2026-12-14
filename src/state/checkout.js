@@ -2,7 +2,8 @@ import { state } from "./index.js";
 import { formatRupiah } from "../utils/format.js";
 import { displayBanner } from "../utils/display.js";
 
-export function printCheckout(subTotalOrder, tax, grandTotal) {
+export function printCheckout(subTotalOrder, tax, grandTotal, promo = null, discount = 0) {
+  const hasPromo = Boolean(promo) && discount > 0;
   displayBanner();
   console.log("");
   console.log(
@@ -26,18 +27,17 @@ export function printCheckout(subTotalOrder, tax, grandTotal) {
   console.log(
     ` │ Total Order   : ${formatRupiah(subTotalOrder).padStart(47)} │`,
   );
+  if (hasPromo) {
+    console.log(
+      `${` │ Promo         : ${promo.code.padStart(15)} (${promo.description})`.padEnd(65)} │`,
+    );
+    console.log(
+      ` │ Discount      : ${`-${formatRupiah(discount)}`.padStart(47)} │`,
+    );
+  }
   console.log(` │ PB1 (10%)     : ${formatRupiah(tax).padStart(47)} │`);
   console.log(` │ Total Payment : ${formatRupiah(grandTotal).padStart(47)} │`);
   console.log(
     " └─────────────────────────────────────────────────────────────────┘",
   );
-}
-
-export function printPromoDiscount(promo, discount, tax, grandTotal) {
-  console.log("");
-  console.log(
-    ` [+] Promo ${promo.code} applied: ${promo.description} (-${formatRupiah(discount)})`
-  );
-  console.log(`     PB1 (10%)     : ${formatRupiah(tax)}`);
-  console.log(`     Total Payment : ${formatRupiah(grandTotal)}`);
 }

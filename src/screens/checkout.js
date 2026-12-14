@@ -3,21 +3,59 @@ import { state } from "../state/index.js";
 import { clearCart } from "../state/cart.js";
 import { addHistory } from "../state/history.js";
 import { findPromo } from "../state/promo.js";
+import { printCheckout } from "../state/checkout.js";
 import { dateTimeFormat } from "../utils/format.js";
-import { printCheckout, printPromoDiscount } from "../state/checkout.js";
+import { clearScreen } from "../utils/display.js";
+
+const rateTax = 0.1;
+
+const calculateTotals = (subTotalOrder, discount = 0) => {
+  const taxBase = subTotalOrder - discount;
+  const tax = Math.round(taxBase * rateTax);
+  return { tax, grandTotal: taxBase + tax };
+};
 
 export async function checkoutScreen(data) {
   if (data.message) {
     console.log(`\n${data.message}`);
   }
 
-  const rateTax = 0.1;
   const subTotalOrder = state.cart.reduce(
     (total, item) => total + item.subtotal,
     0
   );
 
-  printCheckout(subTotalOrder, Math.round(subTotalOrder * rateTax), subTotalOrder + Math.round(subTotalOrder * rateTax));
+  const initialTotals = calculateTotals(subTotalOrder);
+  printCheckout(
+    subTotalOrder,
+    initialTotals.tax,
+    initialTotals.grandTotal
+  );
+
+  // Promo is optional and asked before confirming, so the customer
+  // sees the final amount they are about to pay.
+  const promoCode = await input({
+    message: "Enter promo code (press Enter to skip): ",
+    validate: (value) => {
+      if (!value.trim() || findPromo(value)) {
+        return true;
+      }
+      return "Promo code is not valid.";
+    }
+  });
+  const promo = findPromo(promoCode);
+
+  let discount = 0;
+  let { tax, grandTotal } = initialTotals;
+
+  if (promo) {
+    discount = Math.round((subTotalOrder * promo.percent) / 100);
+    ({ tax, grandTotal } = calculateTotals(subTotalOrder, discount));
+
+    // Replace the summary with the totals after the promo is applied.
+    clearScreen();
+    printCheckout(subTotalOrder, tax, grandTotal, promo, discount);
+  }
 
   const ok = await confirm({ message: "Confirm Payment?" });
   if (!ok) {
@@ -40,28 +78,6 @@ export async function checkoutScreen(data) {
 
   if (customerName === "cancel") {
     return { screen: "checkout", data: {}, message: "" };
-  }
-
-  const promoCode = await input({
-    message: "Enter promo code (press Enter to skip): ",
-    validate: (value) => {
-      if (!value.trim() || findPromo(value)) {
-        return true;
-      }
-      return "Promo code is not valid.";
-    }
-  });
-  const promo = findPromo(promoCode);
-
-  const discount = promo
-    ? Math.round((subTotalOrder * promo.percent) / 100)
-    : 0;
-  const taxBase = subTotalOrder - discount;
-  const tax = Math.round(taxBase * rateTax);
-  const grandTotal = taxBase + tax;
-
-  if (promo) {
-    printPromoDiscount(promo, discount, tax, grandTotal);
   }
 
   const pay = await number({
