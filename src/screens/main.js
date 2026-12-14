@@ -4,11 +4,6 @@ export async function mainScreen() {
   console.log("");
   console.log(" ┌──────────────────────┐");
   console.log(" │         MENU         │");
-  console.log(" ├──────────────────────┤");
-  console.log(" │  1. Menu List        │");
-  console.log(" │  2. Shopping Cart    │");
-  console.log(" │  3. Order History    │");
-  console.log(" │  4. Exit             │");
   console.log(" └──────────────────────┘");
 
   const selection = await select({
