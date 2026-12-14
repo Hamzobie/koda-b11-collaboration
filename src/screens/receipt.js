@@ -4,9 +4,11 @@ import { input } from "@inquirer/prompts";
 import { state } from "../state/index.js";
 import { formatRupiah } from "../utils/format.js";
 import { displayBanner } from "../utils/display.js";
+import { cartBanner } from "../state/shared.js";
 
 function printReceipt(trx) {
   displayBanner();
+  cartBanner();
   console.log("");
   const orderNo = `#${trx.orderNo}`;
   console.log(" ┌────────────────────────────────────────────────────────┐");
@@ -47,9 +49,12 @@ export async function receiptScreen(data) {
   const trx = state.history.find((order) => order.orderNo === data.orderNo);
 
   printReceipt(trx);
-
-  const savedPath = await exportReceiptToTxt(trx);
-  console.log(`\n[✓] Receipt saved to: ${savedPath}`);
+  try {
+    const savedPath = await exportReceiptToTxt(trx);
+    console.log(`\n[✓] Receipt saved to: ${savedPath}`);
+  } catch (err) {
+    console.log(`\n[!] Failed to export receipt: ${err.message}`);
+  }
 
   await input({
     message: "Press Enter to continue...",

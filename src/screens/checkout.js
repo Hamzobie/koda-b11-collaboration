@@ -4,35 +4,37 @@ import { clearCart } from "../state/cart.js";
 import { addHistory } from "../state/history.js";
 import { formatRupiah, dateTimeFormat } from "../utils/format.js";
 import { displayBanner } from "../utils/display.js";
+import { cartBanner } from "../state/shared.js";
 
 function printCheckout(subTotalOrder, tax, grandTotal) {
   displayBanner();
+  cartBanner();
   console.log("");
   console.log(
-    " ┌─────────────────────────────────────────────────────────────────┐",
+    " ┌─────────────────────────────────────────────────────────────────┐"
   );
   console.log(
-    " │                            CHECKOUT                             │",
+    " │                            CHECKOUT                             │"
   );
   console.log(
-    " ├─────────────────────────────────────────────────────────────────┤",
+    " ├─────────────────────────────────────────────────────────────────┤"
   );
 
   state.cart.forEach(({ menu, jumlah, subtotal }, index) => {
     console.log(
-      ` │ ${(index + 1).toString().padEnd(1)}. ${menu.name.padEnd(30)} (${jumlah.toString().padStart(2)} x ${formatRupiah(menu.price).padStart(9)}) = ${formatRupiah(subtotal).padStart(10)} │`,
+      ` │ ${(index + 1).toString().padEnd(1)}. ${menu.name.padEnd(30)} (${jumlah.toString().padStart(2)} x ${formatRupiah(menu.price).padStart(9)}) = ${formatRupiah(subtotal).padStart(10)} │`
     );
   });
   console.log(
-    " ├─────────────────────────────────────────────────────────────────┤",
+    " ├─────────────────────────────────────────────────────────────────┤"
   );
   console.log(
-    ` │ Total Order   : ${formatRupiah(subTotalOrder).padStart(47)} │`,
+    ` │ Total Order   : ${formatRupiah(subTotalOrder).padStart(47)} │`
   );
   console.log(` │ PB1 (10%)     : ${formatRupiah(tax).padStart(47)} │`);
   console.log(` │ Total Payment : ${formatRupiah(grandTotal).padStart(47)} │`);
   console.log(
-    " └─────────────────────────────────────────────────────────────────┘",
+    " └─────────────────────────────────────────────────────────────────┘"
   );
 }
 
@@ -44,7 +46,7 @@ export async function checkoutScreen(data) {
   const rateTax = 0.1;
   const subTotalOrder = state.cart.reduce(
     (total, item) => total + item.subtotal,
-    0,
+    0
   );
   const tax = Math.round(subTotalOrder * rateTax);
   const grandTotal = subTotalOrder + tax;
@@ -56,24 +58,28 @@ export async function checkoutScreen(data) {
     return {
       screen: "cart",
       data: {},
-      message: "Checkout cancelled.",
+      message: "Checkout cancelled."
     };
   }
 
   const customerName = await input({
-    message: "Please enter customer name: ",
+    message: `Please enter customer name (type "cancel" to cancel): `,
     validate: (value) => {
       if (!value.trim()) {
         return "Customer name cannot be empty!";
       }
       return true;
-    },
+    }
   });
+
+  if (customerName === "cancel") {
+    return { screen: "checkout", data: {}, message: "" };
+  }
 
   const pay = await number({
     message: "Please enter payment amount: ",
     min: grandTotal,
-    step: 0.01,
+    step: 0.01
   });
 
   const change = pay - grandTotal;
@@ -86,13 +92,13 @@ export async function checkoutScreen(data) {
     items: state.cart.map(({ menu, jumlah }) => ({
       name: menu.name,
       price: menu.price,
-      amount: jumlah,
+      amount: jumlah
     })),
     subtotal: subTotalOrder,
     tax,
     total: grandTotal,
     pay,
-    change,
+    change
   };
 
   addHistory(trx);
@@ -101,6 +107,6 @@ export async function checkoutScreen(data) {
   return {
     screen: "receipt",
     data: { orderNo: trx.orderNo },
-    message: "",
+    message: ""
   };
 }
