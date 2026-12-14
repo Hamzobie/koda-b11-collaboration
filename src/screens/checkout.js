@@ -2,41 +2,8 @@ import { confirm, input, number } from "@inquirer/prompts";
 import { state } from "../state/index.js";
 import { clearCart } from "../state/cart.js";
 import { addHistory } from "../state/history.js";
-import { formatRupiah, dateTimeFormat } from "../utils/format.js";
-import { displayBanner } from "../utils/display.js";
-import { cartBanner } from "../state/shared.js";
-
-function printCheckout(subTotalOrder, tax, grandTotal) {
-  displayBanner();
-  cartBanner();
-  console.log("");
-  console.log(
-    " ┌─────────────────────────────────────────────────────────────────┐"
-  );
-  console.log(
-    " │                            CHECKOUT                             │"
-  );
-  console.log(
-    " ├─────────────────────────────────────────────────────────────────┤"
-  );
-
-  state.cart.forEach(({ menu, jumlah, subtotal }, index) => {
-    console.log(
-      ` │ ${(index + 1).toString().padEnd(1)}. ${menu.name.padEnd(30)} (${jumlah.toString().padStart(2)} x ${formatRupiah(menu.price).padStart(9)}) = ${formatRupiah(subtotal).padStart(10)} │`
-    );
-  });
-  console.log(
-    " ├─────────────────────────────────────────────────────────────────┤"
-  );
-  console.log(
-    ` │ Total Order   : ${formatRupiah(subTotalOrder).padStart(47)} │`
-  );
-  console.log(` │ PB1 (10%)     : ${formatRupiah(tax).padStart(47)} │`);
-  console.log(` │ Total Payment : ${formatRupiah(grandTotal).padStart(47)} │`);
-  console.log(
-    " └─────────────────────────────────────────────────────────────────┘"
-  );
-}
+import { dateTimeFormat } from "../utils/format.js";
+import { printCheckout } from "../state/checkout.js";
 
 export async function checkoutScreen(data) {
   if (data.message) {
