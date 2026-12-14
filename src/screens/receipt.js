@@ -45,9 +45,12 @@ export async function receiptScreen(data) {
   const trx = state.history.find((order) => order.orderNo === data.orderNo);
 
   printReceipt(trx);
-
-  const savedPath = await exportReceiptToTxt(trx);
-  console.log(`\n[✓] Receipt saved to: ${savedPath}`);
+  try {
+    const savedPath = await exportReceiptToTxt(trx);
+    console.log(`\n[✓] Receipt saved to: ${savedPath}`);
+  } catch (err) {
+    console.log(`\n[!] Failed to export receipt: ${err.message}`);
+  }
 
   await input({
     message: "Press Enter to continue...",
