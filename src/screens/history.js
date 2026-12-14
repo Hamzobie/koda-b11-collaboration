@@ -2,9 +2,11 @@ import { input } from "@inquirer/prompts";
 import { state } from "../state/index.js";
 import { formatRupiah } from "../utils/format.js";
 import { displayBanner } from "../utils/display.js";
+import { cartBanner } from "../state/shared.js";
 
 function printHistory() {
   displayBanner();
+  cartBanner();
   console.log("");
   console.log("┌───────────────────────────────────────────────────────┐");
   console.log("│                     ORDER HISTORY                     │");

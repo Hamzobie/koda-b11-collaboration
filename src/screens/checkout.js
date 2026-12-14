@@ -4,9 +4,11 @@ import { clearCart } from "../state/cart.js";
 import { addHistory } from "../state/history.js";
 import { formatRupiah, dateTimeFormat } from "../utils/format.js";
 import { displayBanner } from "../utils/display.js";
+import { cartBanner } from "../state/shared.js";
 
 function printCheckout(subTotalOrder, tax, grandTotal) {
   displayBanner();
+  cartBanner();
   console.log("");
   console.log(
     " ┌─────────────────────────────────────────────────────────────────┐",
