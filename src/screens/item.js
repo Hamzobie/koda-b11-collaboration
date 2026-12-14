@@ -1,4 +1,4 @@
-import { select, number, Separator } from "@inquirer/prompts";
+import { select, number, input, Separator } from "@inquirer/prompts";
 import { state } from "../state/index.js";
 import { addItem } from "../state/cart.js";
 import { separateCamelCase, formatRupiah } from "../utils/format.js";
@@ -40,8 +40,12 @@ export async function itemScreen(data) {
     min: 1,
     step: 1,
   });
+  const note = await input({
+    message: "Add a note (optional):",
+    default: "",
+  });
 
-  addItem(item, quantity);
+  addItem(item, quantity, note);
 
   return {
     screen: "item",
