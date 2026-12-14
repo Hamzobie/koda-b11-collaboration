@@ -1,6 +1,8 @@
 import { select, Separator } from "@inquirer/prompts";
 import { state } from "../state/index.js";
 import { formatRupiah } from "../utils/format.js";
+import { clearCart } from "../state/cart.js";
+import { deleteCartItems } from "./dltitems.js";
 
 function printCart() {
   console.log("");
@@ -59,6 +61,8 @@ export async function cartScreen(data) {
     choices: [
       { name: "Checkout", value: "checkout" },
       { name: "Order again", value: "order" },
+      { name: "Clear Cart", value: "clear" },
+      { name: "Remove Item", value: "remove" },
       new Separator(),
       { name: "Back", value: null },
     ],
@@ -70,6 +74,15 @@ export async function cartScreen(data) {
 
   if (choice === "order") {
     return { screen: "category", data: {}, message: "" };
+  }
+
+  if (choice === "clear") {
+    clearCart();
+    return { screen: "cart", data: {}, message: "Cart Cleared!!!" };
+  }
+  if (choice === "remove") {
+    await deleteCartItems();
+    return { screen: "cart", data: {}, message: "Item Removed!!!" };
   }
 
   return { screen: "checkout", data: {}, message: "" };
