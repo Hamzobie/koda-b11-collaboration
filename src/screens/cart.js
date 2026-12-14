@@ -1,8 +1,12 @@
 import { select, Separator } from "@inquirer/prompts";
 import { state } from "../state/index.js";
 import { formatRupiah } from "../utils/format.js";
+import { displayBanner } from "../utils/display.js";
+import { clearCart } from "../state/cart.js";
+import { deleteCartItems } from "./dltitems.js";
 
 function printCart() {
+  displayBanner();
   console.log("");
   console.log(" ┌────────────────────────────────────────────────────────┐");
   console.log(" │                          CART                          │");
@@ -18,10 +22,14 @@ function printCart() {
     console.log(
       ` │ ${(i + 1).toString().padEnd(2)}. ${item.menu.name.padEnd(32)} ${item.jumlah.toString().padStart(2)} x ${formatRupiah(item.menu.price).padStart(12)} │`,
     );
+
+    if (item.note) {
+      console.log(` │ Note: ${item.note.padEnd(48)} │`);
+    }
   }
   const totalItemPcs = `${totalItem} Pcs`;
   console.log(" ├────────────────────────────────────────────────────────┤");
-  console.log(` │ Total Item : ${totalItemPcs.padStart(42)} │`);
+  console.log(` │ Total Item : ${totalItemPcs.padStart(41)} │`);
   console.log(` │ Price      : ${formatRupiah(totalHarga).padStart(41)} │`);
   console.log(" └────────────────────────────────────────────────────────┘");
 }
@@ -33,9 +41,9 @@ export async function cartScreen(data) {
 
   if (state.cart.length === 0) {
     console.log("");
-    console.log(" ┌──────────────────────┐");
-    console.log(" │   CART IS EMPTY      │");
-    console.log(" └──────────────────────┘");
+    console.log(" ┌─────────────────────┐");
+    console.log(" │    CART IS EMPTY    │");
+    console.log(" └─────────────────────┘");
 
     const answer = await select({
       message: "Choose an option:",
@@ -59,6 +67,8 @@ export async function cartScreen(data) {
     choices: [
       { name: "Checkout", value: "checkout" },
       { name: "Order again", value: "order" },
+      { name: "Clear Cart", value: "clear" },
+      { name: "Remove Item", value: "remove" },
       new Separator(),
       { name: "Back", value: null },
     ],
@@ -70,6 +80,15 @@ export async function cartScreen(data) {
 
   if (choice === "order") {
     return { screen: "category", data: {}, message: "" };
+  }
+
+  if (choice === "clear") {
+    clearCart();
+    return { screen: "cart", data: {}, message: "Cart Cleared!!!" };
+  }
+  if (choice === "remove") {
+    await deleteCartItems();
+    return { screen: "cart", data: {}, message: "Item Removed!!!" };
   }
 
   return { screen: "checkout", data: {}, message: "" };

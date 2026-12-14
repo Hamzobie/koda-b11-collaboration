@@ -6,7 +6,10 @@ import { checkoutScreen } from "./src/screens/checkout.js";
 import { receiptScreen } from "./src/screens/receipt.js";
 import { historyScreen } from "./src/screens/history.js";
 import exitMenu from "./src/utils/exit.js";
-import { clearScreen } from "./src/utils/display.js";
+import { clearScreen, displaySpinner } from "./src/utils/display.js";
+import fetchMenuCategories from "./src/state/menu.js";
+import { state } from "./src/state/index.js";
+import { select } from "@inquirer/prompts";
 
 const screens = {
   main: mainScreen,
@@ -15,25 +18,47 @@ const screens = {
   cart: cartScreen,
   checkout: checkoutScreen,
   receipt: receiptScreen,
-  history: historyScreen,
+  history: historyScreen
 };
 
-try {
-  let next = { screen: "main", data: {}, message: "" };
+const loadApp = async function () {
+  try {
+    const spinner = await displaySpinner();
+    if (spinner) {
+      spinner.stop();
+      state.menu = await fetchMenuCategories();
+    }
 
-  while (next.screen !== "exit") {
-    clearScreen();
-    next = await screens[next.screen]({
-      ...next.data,
-      message: next.message,
-    });
-  }
-
-  exitMenu();
-} catch (err) {
-  // Ctrl+C during any prompt rejects with ExitPromptError
-  if (err.name === "ExitPromptError") {
+    let next = { screen: "main", data: {}, message: "" };
+    while (next.screen !== "exit") {
+      clearScreen();
+      next = await screens[next.screen]({
+        ...next.data,
+        message: next.message
+      });
+    }
     exitMenu();
+  } catch (err) {
+    // Ctrl+C during any prompt rejects with ExitPromptError
+    if (err.name === "ExitPromptError") {
+      exitMenu();
+    }
+
+    const tryLoad = await select({
+      message: "Failed to load. Do you want to reload the app?",
+      choices: [
+        { name: "Yes", value: true },
+        { name: "No", value: false }
+      ]
+    });
+
+    if (tryLoad) {
+      await loadApp();
+    } else {
+      exitMenu();
+    }
+    throw err;
   }
-  throw err;
-}
+};
+
+await loadApp();
