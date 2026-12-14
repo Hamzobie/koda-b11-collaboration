@@ -21,16 +21,21 @@ export async function itemScreen(data) {
     choices: [
       ...items.map((item, index) => ({
         name: `${item.name} - ${formatRupiah(item.price)}`,
-        value: index,
+        value: index
       })),
       new Separator(),
-      { name: "Back", value: null },
+      { name: "Main Menu", value: "main" },
+      { name: "Back", value: "back" }
     ],
-    pageSize: items.length + 2,
-    loop: false,
+    pageSize: items.length + 3,
+    loop: false
   });
 
-  if (itemIndex === null) {
+  if (itemIndex === "main") {
+    return { screen: "main", data: {}, message: "" };
+  }
+
+  if (itemIndex === "back") {
     return { screen: "category", data: {}, message: "" };
   }
 
@@ -38,11 +43,11 @@ export async function itemScreen(data) {
   const quantity = await number({
     message: `How many ${item.name} do you want to order : `,
     min: 1,
-    step: 1,
+    step: 1
   });
   const note = await input({
     message: "Add a note (optional):",
-    default: "",
+    default: ""
   });
 
   addItem(item, quantity, note);
@@ -50,6 +55,6 @@ export async function itemScreen(data) {
   return {
     screen: "item",
     data: { categoryIndex: data.categoryIndex },
-    message: `[+] ${quantity}x ${item.name} added to cart.`,
+    message: `[+] ${quantity}x ${item.name} added to cart.`
   };
 }
