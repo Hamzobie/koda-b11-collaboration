@@ -2,56 +2,58 @@ import { confirm, input, number } from "@inquirer/prompts";
 import { state } from "../state/index.js";
 import { clearCart } from "../state/cart.js";
 import { addHistory } from "../state/history.js";
-import { formatRupiah, dateTimeFormat } from "../utils/format.js";
-import { displayBanner } from "../utils/display.js";
-import { cartBanner } from "../state/shared.js";
+import { findPromo } from "../state/promo.js";
+import { printCheckout } from "../state/checkout.js";
+import { dateTimeFormat } from "../utils/format.js";
+import { clearScreen } from "../utils/display.js";
 
-function printCheckout(subTotalOrder, tax, grandTotal) {
-  displayBanner();
-  cartBanner();
-  console.log("");
-  console.log(
-    " ┌─────────────────────────────────────────────────────────────────┐"
-  );
-  console.log(
-    " │                            CHECKOUT                             │"
-  );
-  console.log(
-    " ├─────────────────────────────────────────────────────────────────┤"
-  );
+const rateTax = 0.1;
 
-  state.cart.forEach(({ menu, jumlah, subtotal }, index) => {
-    console.log(
-      ` │ ${(index + 1).toString().padEnd(1)}. ${menu.name.padEnd(30)} (${jumlah.toString().padStart(2)} x ${formatRupiah(menu.price).padStart(9)}) = ${formatRupiah(subtotal).padStart(10)} │`
-    );
-  });
-  console.log(
-    " ├─────────────────────────────────────────────────────────────────┤"
-  );
-  console.log(
-    ` │ Total Order   : ${formatRupiah(subTotalOrder).padStart(47)} │`
-  );
-  console.log(` │ PB1 (10%)     : ${formatRupiah(tax).padStart(47)} │`);
-  console.log(` │ Total Payment : ${formatRupiah(grandTotal).padStart(47)} │`);
-  console.log(
-    " └─────────────────────────────────────────────────────────────────┘"
-  );
-}
+const calculateTotals = (subTotalOrder, discount = 0) => {
+  const taxBase = subTotalOrder - discount;
+  const tax = Math.round(taxBase * rateTax);
+  return { tax, grandTotal: taxBase + tax };
+};
 
 export async function checkoutScreen(data) {
   if (data.message) {
     console.log(`\n${data.message}`);
   }
 
-  const rateTax = 0.1;
   const subTotalOrder = state.cart.reduce(
     (total, item) => total + item.subtotal,
     0
   );
-  const tax = Math.round(subTotalOrder * rateTax);
-  const grandTotal = subTotalOrder + tax;
 
-  printCheckout(subTotalOrder, tax, grandTotal);
+  const initialTotals = calculateTotals(subTotalOrder);
+  printCheckout(
+    subTotalOrder,
+    initialTotals.tax,
+    initialTotals.grandTotal
+  );
+
+  const promoCode = await input({
+    message: "Enter promo code (press Enter to skip): ",
+    validate: (value) => {
+      if (!value.trim() || findPromo(value)) {
+        return true;
+      }
+      return "Promo code is not valid.";
+    }
+  });
+  const promo = findPromo(promoCode);
+
+  let discount = 0;
+  let { tax, grandTotal } = initialTotals;
+
+  if (promo) {
+    discount = Math.round((subTotalOrder * promo.percent) / 100);
+    ({ tax, grandTotal } = calculateTotals(subTotalOrder, discount));
+
+    // Replace the summary with the totals after the promo is applied.
+    clearScreen();
+    printCheckout(subTotalOrder, tax, grandTotal, promo, discount);
+  }
 
   const ok = await confirm({ message: "Confirm Payment?" });
   if (!ok) {
@@ -95,6 +97,8 @@ export async function checkoutScreen(data) {
       amount: jumlah
     })),
     subtotal: subTotalOrder,
+    discount,
+    promo: promo ? promo.code : null,
     tax,
     total: grandTotal,
     pay,
