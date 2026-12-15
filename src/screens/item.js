@@ -45,7 +45,8 @@ export async function itemScreen(data) {
   const quantity = await number({
     message: `How many ${item.name} do you want to order : `,
     min: 1,
-    step: 1
+    step: 1,
+    required: true
   });
   const note = await input({
     message: "Add a note (optional):",
