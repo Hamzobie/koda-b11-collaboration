@@ -4,10 +4,15 @@ import { formatCategoryLabel } from "../state/category.js";
 import { displayBanner } from "../utils/display.js";
 import { cartBanner } from "../state/shared.js";
 
-export async function categoryScreen() {
+export async function categoryScreen(data) {
   console.clear();
   displayBanner();
   cartBanner();
+
+  if (data?.message) {
+    console.log(`\n${data.message}`);
+  }
+
   const choices = state.menu.map((menuData, index) => {
     const [category] = Object.keys(menuData);
     return {
@@ -18,13 +23,22 @@ export async function categoryScreen() {
 
   const categoryIndex = await select({
     message: "Choose your category menu:",
-    choices: [...choices, new Separator(), { name: "Back", value: null }],
+    choices: [
+      { name: "Today's recommendation", value: "recommendation" },
+      ...choices,
+      new Separator(),
+      { name: "Back", value: null },
+    ],
     pageSize: choices.length + 2,
     loop: false,
   });
 
   if (categoryIndex === null) {
     return { screen: "main", data: {}, message: "" };
+  }
+
+  if (categoryIndex === "recommendation") {
+    return { screen: "recommendation", data: {}, message: "" };
   }
 
   return { screen: "item", data: { categoryIndex }, message: "" };

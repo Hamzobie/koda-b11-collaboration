@@ -10,6 +10,7 @@ import { clearScreen, displaySpinner } from "./src/utils/display.js";
 import fetchMenuCategories from "./src/state/menu.js";
 import { state } from "./src/state/index.js";
 import { select } from "@inquirer/prompts";
+import { recommendationScreen } from "./src/screens/recommendation.js";
 
 const screens = {
   main: mainScreen,
@@ -18,7 +19,8 @@ const screens = {
   cart: cartScreen,
   checkout: checkoutScreen,
   receipt: receiptScreen,
-  history: historyScreen
+  history: historyScreen,
+  recommendation: recommendationScreen,
 };
 
 const loadApp = async function () {
@@ -34,7 +36,7 @@ const loadApp = async function () {
       clearScreen();
       next = await screens[next.screen]({
         ...next.data,
-        message: next.message
+        message: next.message,
       });
     }
     exitMenu();
@@ -48,8 +50,8 @@ const loadApp = async function () {
       message: "Failed to load. Do you want to reload the app?",
       choices: [
         { name: "Yes", value: true },
-        { name: "No", value: false }
-      ]
+        { name: "No", value: false },
+      ],
     });
 
     if (tryLoad) {
